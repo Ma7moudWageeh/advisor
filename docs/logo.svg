@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">AV Wave Ribbon Logo</title>
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="101.07" y1="214.44" x2="415.78" y2="296.62">
+      <stop offset="0" stop-color="#1955EC"/>
+      <stop offset="1" stop-color="#8137EC"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#g)" d="M72.23 304.65A22.4 22.4 0 1 0 110.86 327.31L179.3 210.5A17.5 17.5 0 0 1 209.47 210.44L284.59 337.49A46.1 46.1 0 0 0 362.35 340L437.94 229.17A28.27 28.27 0 1 0 390.89 197.81L330.8 290.1A11.84 11.84 0 0 1 310.78 289.83L242.77 178.94A56.72 56.72 0 0 0 145.5 179.88L72.23 304.65Z"/>
+  <path fill="#F73E5E" d="M147.89 279.82A15.72 15.72 0 0 0 170.2 301.87L186.7 287.24A11.62 11.62 0 0 1 202.12 287.24L218.62 301.87A15.72 15.72 0 0 0 240.93 279.82L211.4 245.73A22.48 22.48 0 0 0 177.42 245.73L147.89 279.82Z"/>
+</svg>

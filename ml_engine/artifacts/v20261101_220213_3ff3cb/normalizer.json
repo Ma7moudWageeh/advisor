@@ -1,0 +1,136 @@
+{
+  "instagram:b2b_saas:10k-100k:S_reach": {
+    "mean": 0.901838,
+    "std": 0.007806,
+    "count": 9
+  },
+  "instagram:creators:10k-100k:S_reach": {
+    "mean": 0.456807,
+    "std": 0.247814,
+    "count": 128
+  },
+  "instagram:ecommerce:10k-100k:S_reach": {
+    "mean": 0.846716,
+    "std": 0.034625,
+    "count": 9
+  },
+  "instagram:fitness:10k-100k:S_reach": {
+    "mean": 0.917429,
+    "std": 0.002611,
+    "count": 9
+  },
+  "tiktok:b2b_saas:10k-100k:S_reach": {
+    "mean": 0.717961,
+    "std": 0.077078,
+    "count": 3
+  },
+  "tiktok:creators:10k-100k:S_reach": {
+    "mean": 0.885361,
+    "std": 0.100291,
+    "count": 3
+  },
+  "tiktok:ecommerce:10k-100k:S_reach": {
+    "mean": 1.207539,
+    "std": 0.224558,
+    "count": 3
+  },
+  "tiktok:fitness:10k-100k:S_reach": {
+    "mean": 1.291533,
+    "std": 0.117396,
+    "count": 3
+  },
+  "instagram:b2b_saas:10k-100k:S_save": {
+    "mean": 0.700488,
+    "std": 0.01367,
+    "count": 9
+  },
+  "instagram:creators:10k-100k:S_save": {
+    "mean": 0.425972,
+    "std": 0.139243,
+    "count": 128
+  },
+  "instagram:ecommerce:10k-100k:S_save": {
+    "mean": 0.630485,
+    "std": 0.03086,
+    "count": 9
+  },
+  "instagram:fitness:10k-100k:S_save": {
+    "mean": 0.735792,
+    "std": 0.008451,
+    "count": 9
+  },
+  "tiktok:b2b_saas:10k-100k:S_save": {
+    "mean": 0.196891,
+    "std": 0.005014,
+    "count": 3
+  },
+  "tiktok:creators:10k-100k:S_save": {
+    "mean": 0.151584,
+    "std": 0.006864,
+    "count": 3
+  },
+  "tiktok:ecommerce:10k-100k:S_save": {
+    "mean": 0.093408,
+    "std": 0.031638,
+    "count": 3
+  },
+  "tiktok:fitness:10k-100k:S_save": {
+    "mean": 0.146833,
+    "std": 0.009641,
+    "count": 3
+  },
+  "instagram:b2b_saas:10k-100k:S_loyalty": {
+    "mean": 0.243048,
+    "std": 0.000597,
+    "count": 9
+  },
+  "instagram:creators:10k-100k:S_loyalty": {
+    "mean": 0.224766,
+    "std": 0.12842,
+    "count": 128
+  },
+  "instagram:ecommerce:10k-100k:S_loyalty": {
+    "mean": 0.238926,
+    "std": 0.002475,
+    "count": 9
+  },
+  "instagram:fitness:10k-100k:S_loyalty": {
+    "mean": 0.244374,
+    "std": 0.000267,
+    "count": 9
+  },
+  "tiktok:b2b_saas:10k-100k:S_loyalty": {
+    "mean": 0.311708,
+    "std": 0.012466,
+    "count": 3
+  },
+  "tiktok:creators:10k-100k:S_loyalty": {
+    "mean": 0.228539,
+    "std": 0.012588,
+    "count": 3
+  },
+  "tiktok:ecommerce:10k-100k:S_loyalty": {
+    "mean": 0.179583,
+    "std": 0.081339,
+    "count": 3
+  },
+  "tiktok:fitness:10k-100k:S_loyalty": {
+    "mean": 0.23991,
+    "std": 0.012689,
+    "count": 3
+  },
+  "_global": {
+    "S_reach": {
+      "mean": 0.5674990898203592,
+      "std": 0.3057738598392969
+    },
+    "S_save": {
+      "mean": 0.4484518143712576,
+      "std": 0.17796328401388725
+    },
+    "S_loyalty": {
+      "mean": 0.2286613532934132,
+      "std": 0.11364592909103606
+    }
+  }
+}

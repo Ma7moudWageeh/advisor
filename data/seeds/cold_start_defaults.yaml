@@ -1,0 +1,22 @@
+# ==============================================================================
+# AdVisor — Cold Start Defaults Specification
+# ==============================================================================
+
+version: "1.0.0"
+
+defaults:
+  follower_count: 10000
+  audience_timezone: "Africa/Cairo"
+  top_k_windows: 5
+  min_format_share: 0.10
+
+baseline_format_priors:
+  reel: 0.34
+  carousel: 0.33
+  static: 0.33
+
+niche_follower_medians:
+  ecommerce: 15000
+  b2b_saas: 8000
+  fitness: 22000
+  creators: 35000

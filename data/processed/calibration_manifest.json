@@ -1,0 +1,11 @@
+{
+  "n_tier_a": 119,
+  "n_tier_b": 12,
+  "n_tier_c": 36,
+  "total_posts": 167,
+  "calibration_sigma_saves": 0.3612,
+  "calibration_sigma_reach": 0.2444,
+  "smearing_factor_saves": 1.0643,
+  "smearing_factor_reach": 1.0325,
+  "is_saves_fallback_ols": true
+}

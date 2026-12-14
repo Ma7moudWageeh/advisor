@@ -1,0 +1,148 @@
+{
+  "inputs_echo": {
+    "platform": "instagram",
+    "business_niche": "fitness",
+    "campaign_goal": "engagement_saves",
+    "follower_count_used": 12500,
+    "follower_bucket": "10k-100k",
+    "audience_timezone": "Africa/Cairo"
+  },
+  "objective": {
+    "target_name": "S_save",
+    "formula": "Saves / (Likes + Saves + 10.0)",
+    "score_unit": "within-group standardized score"
+  },
+  "optimal_windows": [
+    {
+      "rank": 1,
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_local": 12,
+      "hour_utc": 10,
+      "recommended_format": "static",
+      "predicted_score": 0.52,
+      "score_p10": -1.04,
+      "score_p90": 0.95,
+      "confidence_score": 0.56,
+      "lift_vs_grid_mean_pct": 42.5
+    },
+    {
+      "rank": 2,
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_local": 12,
+      "hour_utc": 10,
+      "recommended_format": "static",
+      "predicted_score": 0.52,
+      "score_p10": -1.04,
+      "score_p90": 0.95,
+      "confidence_score": 0.38,
+      "lift_vs_grid_mean_pct": 42.5
+    },
+    {
+      "rank": 3,
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_local": 12,
+      "hour_utc": 10,
+      "recommended_format": "static",
+      "predicted_score": 0.52,
+      "score_p10": -1.04,
+      "score_p90": 0.95,
+      "confidence_score": 0.26,
+      "lift_vs_grid_mean_pct": 42.5
+    },
+    {
+      "rank": 4,
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_local": 12,
+      "hour_utc": 10,
+      "recommended_format": "static",
+      "predicted_score": 0.52,
+      "score_p10": -1.04,
+      "score_p90": 0.95,
+      "confidence_score": 0.2,
+      "lift_vs_grid_mean_pct": 42.5
+    },
+    {
+      "rank": 5,
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_local": 12,
+      "hour_utc": 10,
+      "recommended_format": "static",
+      "predicted_score": 0.52,
+      "score_p10": -1.04,
+      "score_p90": 0.95,
+      "confidence_score": 0.14,
+      "lift_vs_grid_mean_pct": 42.5
+    }
+  ],
+  "format_split": {
+    "reel": 0.31,
+    "carousel": 0.35,
+    "static": 0.34,
+    "floor_applied": 0.1,
+    "sums_to_one": true,
+    "per_format_mean_score": {
+      "reel": 0.2422,
+      "carousel": 0.4245,
+      "static": 0.4262
+    }
+  },
+  "feature_family_importance": {
+    "method": "TreeSHAP mean |value|, normalized",
+    "timing": 0.1,
+    "format": 0.09,
+    "hook": 0.16,
+    "hashtags": 0.24,
+    "niche": 0.41
+  },
+  "hook_rules": [
+    {
+      "rule_id": "hook_has_number_positive",
+      "feature": "hook_has_number",
+      "condition": "hook_has_number == 1",
+      "direction": "decrease",
+      "mean_shap_effect": 0.05,
+      "ci95": [
+        -0.01,
+        0.08
+      ],
+      "n_support": 120,
+      "text": "Hooks that contain a specific number or list count are associated with higher predicted score."
+    },
+    {
+      "rule_id": "hook_length_band",
+      "feature": "hook_length_chars",
+      "condition": "35 <= hook_length_chars <= 75",
+      "direction": "increase",
+      "mean_shap_effect": 0.15,
+      "ci95": [
+        -0.1,
+        0.09
+      ],
+      "n_support": 140,
+      "text": "Opening hook length between 35 and 75 characters maximizes 3-second retention."
+    },
+    {
+      "rule_id": "hook_has_question_positive",
+      "feature": "hook_has_question",
+      "condition": "hook_has_question == 1",
+      "direction": "increase",
+      "mean_shap_effect": 0.04,
+      "ci95": [
+        0.01,
+        0.07
+      ],
+      "n_support": 95,
+      "text": "Opening with an intriguing question prompts viewer curiosity and boosts save rate."
+    }
+  ],
+  "data_provenance": {
+    "observed_data_share": 0.78,
+    "calibrated_data_share": 0.22,
+    "warnings": []
+  }
+}

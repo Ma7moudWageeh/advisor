@@ -1,0 +1,37 @@
+{
+  "name": "advisor-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx src/theme/phase10_exit_gate.test.ts && tsx src/components/strategy/phase11_strategy.test.tsx && tsx src/components/strategy/phase12_modular_queue.test.tsx",
+    "test:phase10": "tsx src/theme/phase10_exit_gate.test.ts",
+    "test:phase11": "tsx src/components/strategy/phase11_strategy.test.tsx",
+    "test:phase12": "tsx src/components/strategy/phase12_modular_queue.test.tsx",
+    "test:tokens": "tsx src/theme/check_contrast.ts"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

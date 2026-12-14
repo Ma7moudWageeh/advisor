@@ -1,0 +1,39 @@
+# ==============================================================================
+# AdVisor Backend — Production Dockerfile
+# Multi-stage / Lean Python 3.11-slim container with LightGBM OpenMP support
+# ==============================================================================
+
+FROM python:3.11-slim
+
+# Prevent Python from writing .pyc files and enable unbuffered output
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH="/app"
+
+WORKDIR /app
+
+# Install system dependencies:
+# - libgomp1: Required by LightGBM for OpenMP parallel execution
+# - curl: Required for container network diagnostics and health probes
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY pyproject.toml README.md* ./
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir .
+
+# Copy application modules, configurations, and data artifacts
+COPY ml_engine/ /app/ml_engine/
+COPY backend/ /app/backend/
+COPY data/schemas/ /app/data/schemas/
+COPY data/seeds/ /app/data/seeds/
+COPY data/processed/ /app/data/processed/
+
+# Expose standard API port
+EXPOSE 8000
+
+# Default command launches FastAPI via Uvicorn
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

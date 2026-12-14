@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --av-bg-deep: #F8FAFC;
+    --av-surface: #FFFFFF;
+    --av-border: #E2E8F0;
+    --av-text: #0F172A;
+    --av-text-muted: #64748B;
+    --av-blue: #2563EB;
+    --av-indigo: #6366F1;
+    --av-violet: #9333EA;
+    --av-coral: #FF3366;
+  }
+
+  html,
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Strip @tailwindcss/forms physical right-aligned select arrow so logical RTL/LTR chevrons never collide */
+  select,
+  [multiple] {
+    background-image: none !important;
+    background-position: initial !important;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+  /* Crisp native Arabic UI typography & comfortable line metrics in RTL */
+  [dir="rtl"] body,
+  [dir="rtl"] .font-heading,
+  [dir="rtl"] .font-body,
+  [dir="rtl"] .font-mono {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] body {
+    line-height: 1.65;
+  }
+}
+
+@layer utilities {
+  /* Wave gradient text fill */
+  .text-av-gradient {
+    background: linear-gradient(135deg, #2563EB 0%, #6366F1 50%, #9333EA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Crisp light scrollbars */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #F8FAFC;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #6366F1;
+  }
+}

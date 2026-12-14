@@ -1,0 +1,56 @@
+version: '3.8'
+
+# ==============================================================================
+# AdVisor — Multi-Container Docker Compose Specification
+# Orchestrates FastAPI ML Backend (port 8000) and Nginx Frontend SPA (port 3000)
+# ==============================================================================
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: advisor-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - DEBUG=false
+      - DATABASE_URL=sqlite:///./advisor.db
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:80,http://127.0.0.1:3000,http://localhost:5173
+      - DEFAULT_TZ=Africa/Cairo
+      - ARTIFACT_DIR=ml_engine/artifacts
+      - RANDOM_SEED=42
+      - K_BAGGING=10
+      - M_SMOOTHING=20
+      - MIN_FORMAT_SHARE_FLOOR=0.10
+      - LLM_PROVIDER=gemini
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gemini-2.0-flash}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - advisor-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: advisor-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - advisor-net
+
+networks:
+  advisor-net:
+    driver: bridge

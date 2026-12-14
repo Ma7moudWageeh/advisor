@@ -1,0 +1,65 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments, Secrets & Virtualenvs (CRITICAL: never commit real API keys)
+.env
+backend/.env
+**/.env
+.env.*
+*.env.local
+**/.env.*
+!.env.example
+!backend/.env.example
+!**/.env.example
+.venv/
+.venv
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Large External Raw Data Drops (>50 MB corpora downloaded locally)
+# Note: Tier A 119-post Insights CSVs (<200 KB), processed manifests/parquets (<200 KB),
+# and the active trained model bundle (~2.6 MB) remain tracked for instant local startup.
+data/raw/tier_b_tiktok/*
+!data/raw/tier_b_tiktok/.gitkeep
+data/raw/tier_c_instagram_public/*
+!data/raw/tier_c_instagram_public/.gitkeep
+
+# Local Runtime SQLite Databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Testing & Type-Checking Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend Build Artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Temporary Logs, Screenshots & Artifacts
+*.log
+logs/
+tmp/
+screenshots/
+playwright-report/
+test-results/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db

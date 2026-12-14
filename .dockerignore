@@ -1,0 +1,34 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node
+frontend/node_modules/
+node_modules/
+frontend/dist/
+.npm
+
+# Database & Logs
+*.log
+advisor.db-journal
+
+# Documentation & Scratch
+brain/
+scratch/
+.system_generated/

@@ -1,0 +1,83 @@
+{
+  "model_version": "v20261101_220213_3ff3cb",
+  "feature_schema_hash": "3ff3cb554c9623d6",
+  "training_timestamp": "2026-11-01T22:03:08.435438+00:00",
+  "total_posts_trained": 167,
+  "k_bags_per_ensemble": 10,
+  "features_used": [
+    "niche_te",
+    "sin_hour",
+    "cos_hour",
+    "sin_dow",
+    "cos_dow",
+    "is_weekend",
+    "is_reel",
+    "is_carousel",
+    "is_static_image",
+    "hook_length_chars",
+    "hook_word_count",
+    "hook_has_number",
+    "hook_has_question",
+    "hook_has_exclamation",
+    "total_caption_words",
+    "hashtag_count",
+    "hashtag_density",
+    "is_tiktok"
+  ],
+  "data_provenance": {
+    "tier_a_observed_count": 119,
+    "tier_b_observed_count": 12,
+    "tier_c_calibrated_count": 36,
+    "sample_weight_observed": 1.0,
+    "sample_weight_calibrated": 0.5
+  },
+  "evaluation_metrics": {
+    "reach": {
+      "target_col": "S_reach_normalized",
+      "n_samples": 167,
+      "cv_folds": 5,
+      "model_mae": 1.5055,
+      "model_r2": -2.1119,
+      "baseline_global_mean_mae": 0.7486,
+      "baseline_niche_mean_mae": 0.7486,
+      "beats_global_baseline": false,
+      "beats_niche_baseline": false,
+      "observed_partition_mae": 1.7816,
+      "calibrated_partition_mae": 0.5008,
+      "coverage_p10_p90": 0.7365
+    },
+    "saves": {
+      "target_col": "S_save_normalized",
+      "n_samples": 167,
+      "cv_folds": 5,
+      "model_mae": 1.7604,
+      "model_r2": -3.1909,
+      "baseline_global_mean_mae": 0.7717,
+      "baseline_niche_mean_mae": 0.7717,
+      "beats_global_baseline": false,
+      "beats_niche_baseline": false,
+      "observed_partition_mae": 2.0358,
+      "calibrated_partition_mae": 0.7583,
+      "coverage_p10_p90": 0.7365
+    },
+    "loyalty": {
+      "target_col": "S_loyalty_normalized",
+      "n_samples": 167,
+      "cv_folds": 5,
+      "model_mae": 0.864,
+      "model_r2": -0.2794,
+      "baseline_global_mean_mae": 0.6919,
+      "baseline_niche_mean_mae": 0.6919,
+      "beats_global_baseline": false,
+      "beats_niche_baseline": false,
+      "observed_partition_mae": 0.9627,
+      "calibrated_partition_mae": 0.5052,
+      "coverage_p10_p90": 0.6228
+    }
+  },
+  "operational_limitations": [
+    "Trained on organic content only; paid advertising dynamics excluded.",
+    "Tier A Insights anchor has small sample (n=119); format effects on calibrated saves are guarded by warnings.",
+    "Audience timezone defaults to Africa/Cairo unless specified."
+  ]
+}

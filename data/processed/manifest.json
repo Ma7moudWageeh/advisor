@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "build_timestamp": "2026-11-01T21:24:07.008682+00:00",
+  "total_rows": 167,
+  "dropped_duplicate_rows": 0,
+  "raw_tier_counts": {
+    "tier_a": 119,
+    "tier_b": 12,
+    "tier_c": 36
+  },
+  "source_distribution": {
+    "instagram_insights": 119,
+    "instagram_public": 36,
+    "tiktok_public": 12
+  },
+  "platform_distribution": {
+    "instagram": 155,
+    "tiktok": 12
+  },
+  "niche_distribution": {
+    "creators": 131,
+    "ecommerce": 12,
+    "b2b_saas": 12,
+    "fitness": 12
+  },
+  "niche_coverage_rate": 1.0,
+  "unified_posts_sha256": "ca663f13812a2f96f17aa4eb6d9323d5ed170dc5302d164aa146bd60f85068f3"
+}

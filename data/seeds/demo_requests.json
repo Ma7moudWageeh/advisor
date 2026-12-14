@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-11-02T12:00:00Z",
+  "scenarios": [
+    {
+      "scenario_id": "demo_ecommerce_instagram",
+      "title": "E-Commerce Footwear Brand — Saves & Bookmarking Strategy",
+      "title_ar": "علامة تجارية للأحذية — استراتيجية حفظ المنشورات والمفضلة",
+      "business_context": "Mid-tier direct-to-consumer footwear brand driving product catalog retention and high-intent saves for seasonal launches.",
+      "request_payload": {
+        "platform": "instagram",
+        "business_niche": "ecommerce",
+        "campaign_goal": "engagement_saves",
+        "follower_count": 45000,
+        "audience_timezone": "Africa/Cairo",
+        "top_k_windows": 5,
+        "min_format_share": 0.10,
+        "topic": "5 styling rules to pair running sneakers with casual suits",
+        "caption_draft": "Stop guessing your look. Here are 5 ways to match your everyday sneakers with sharp tailoring for summer."
+      },
+      "demo_blueprint_params": {
+        "topic": "5 styling rules to pair running sneakers with casual suits",
+        "language": "en",
+        "tone": "actionable",
+        "offer_or_product": "CloudStride Summer Edition"
+      },
+      "demo_schedule_params": {
+        "posts_per_week": 4,
+        "horizon_weeks": 2,
+        "min_gap_hours": 12,
+        "max_posts_per_day": 1
+      }
+    },
+    {
+      "scenario_id": "demo_fitness_tiktok",
+      "title": "Boutique Fitness Studio — Viral Reach & Discovery",
+      "title_ar": "أستوديو لياقة بدنية — الوصول الفيروسي والاكتشاف",
+      "business_context": "Emerging micro-influencer fitness studio leveraging algorithmic distribution and dynamic movement reels to capture non-follower audiences.",
+      "request_payload": {
+        "platform": "tiktok",
+        "business_niche": "fitness",
+        "campaign_goal": "reach_discovery",
+        "follower_count": 1200,
+        "audience_timezone": "Africa/Cairo",
+        "top_k_windows": 5,
+        "min_format_share": 0.10,
+        "topic": "The 10-second posture reset for desk workers",
+        "caption_draft": "Fix your rounded shoulders instantly with this 10-second wall reset drill before your next workout."
+      },
+      "demo_blueprint_params": {
+        "topic": "The 10-second posture reset for desk workers",
+        "language": "en",
+        "tone": "conversational",
+        "offer_or_product": "Daily Mobility Protocol"
+      },
+      "demo_schedule_params": {
+        "posts_per_week": 5,
+        "horizon_weeks": 1,
+        "min_gap_hours": 12,
+        "max_posts_per_day": 1
+      }
+    },
+    {
+      "scenario_id": "demo_b2b_saas_instagram",
+      "title": "Enterprise B2B SaaS — Executive Loyalty & Community Advocacy",
+      "title_ar": "برمجيات المؤسسات — تعزيز ولاء الجمهور ومجتمع العملاء",
+      "business_context": "Mature market-leading MarTech platform fostering thought leadership, peer discussions, and organic brand advocacy.",
+      "request_payload": {
+        "platform": "instagram",
+        "business_niche": "b2b_saas",
+        "campaign_goal": "audience_loyalty",
+        "follower_count": 250000,
+        "audience_timezone": "Africa/Cairo",
+        "top_k_windows": 5,
+        "min_format_share": 0.10,
+        "topic": "Why customer retention is the only growth metric that matters in 2026",
+        "caption_draft": "Acquisition is vanity. Retention is sanity. Here is why the best product teams obsess over net revenue retention."
+      },
+      "demo_blueprint_params": {
+        "topic": "Why customer retention is the only growth metric that matters in 2026",
+        "language": "en",
+        "tone": "authoritative",
+        "offer_or_product": "AdVisor Enterprise Platform"
+      },
+      "demo_schedule_params": {
+        "posts_per_week": 3,
+        "horizon_weeks": 4,
+        "min_gap_hours": 16,
+        "max_posts_per_day": 1
+      }
+    },
+    {
+      "scenario_id": "demo_creators_tiktok",
+      "title": "Creative Education Influencer — Audience Loyalty & Community Comments",
+      "title_ar": "صانع محتوى تعليمي — ولاء المتابعين والمناقشات المجتمعية",
+      "business_context": "Design educator building high-retention engagement cycles, comment-driven tutorials, and direct follower interaction.",
+      "request_payload": {
+        "platform": "tiktok",
+        "business_niche": "creators",
+        "campaign_goal": "audience_loyalty",
+        "follower_count": 8500,
+        "audience_timezone": "Africa/Cairo",
+        "top_k_windows": 5,
+        "min_format_share": 0.10,
+        "topic": "Stop using standard color wheels. Do this instead for clean palettes",
+        "caption_draft": "Which color combination do you struggle with the most? Drop your current palette in the comments for feedback."
+      },
+      "demo_blueprint_params": {
+        "topic": "Stop using standard color wheels. Do this instead for clean palettes",
+        "language": "en",
+        "tone": "conversational",
+        "offer_or_product": "Mastering UI Color Theory Guide"
+      },
+      "demo_schedule_params": {
+        "posts_per_week": 4,
+        "horizon_weeks": 2,
+        "min_gap_hours": 12,
+        "max_posts_per_day": 1
+      }
+    }
+  ]
+}

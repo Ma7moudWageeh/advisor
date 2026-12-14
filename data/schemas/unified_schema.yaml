@@ -1,0 +1,162 @@
+# ==============================================================================
+# AdVisor — Canonical Unified Data Schema Specification
+# Single Source of Truth for Raw/Processed Datasets across Tiers A, B, and C
+# ==============================================================================
+
+version: "1.0.0"
+description: "Canonical data schema for ingested and unified social media posts."
+
+enums:
+  platform:
+    - "instagram"
+    - "tiktok"
+
+  business_niche:
+    - "ecommerce"
+    - "b2b_saas"
+    - "fitness"
+    - "creators"
+
+  format_type:
+    - "reel"
+    - "carousel"
+    - "static"
+
+  campaign_goal:
+    - "reach_discovery"
+    - "engagement_saves"
+    - "audience_loyalty"
+
+  data_source:
+    - "instagram_insights" # Tier A anchor
+    - "tiktok_public"      # Tier B open corpus
+    - "instagram_public"   # Tier C public metadata
+
+  metric_source:
+    - "observed"
+    - "calibrated"
+
+columns:
+  platform:
+    dtype: "string"
+    enum: "platform"
+    nullable: false
+    description: "Publishing platform (instagram or tiktok)"
+
+  post_id:
+    dtype: "string"
+    nullable: false
+    description: "Unique post identifier within source platform"
+
+  account_id:
+    dtype: "string"
+    nullable: false
+    description: "Unique account identifier for GroupKFold cross-validation"
+
+  business_niche:
+    dtype: "string"
+    enum: "business_niche"
+    nullable: false
+    description: "Standard business vertical assigned or labeled"
+
+  niche_confidence:
+    dtype: "float"
+    nullable: true
+    min: 0.0
+    max: 1.0
+    description: "Rule-based confidence score when assigned via niche_assigner"
+
+  follower_count:
+    dtype: "int64"
+    nullable: false
+    default: 10000
+    description: "Account follower count at time of publication (defaults to 10k cold start)"
+
+  post_timestamp:
+    dtype: "timestamp_tz"
+    nullable: false
+    description: "Publication timestamp in UTC"
+
+  format_type:
+    dtype: "string"
+    enum: "format_type"
+    nullable: false
+    description: "Standardized content format: reel, carousel, or static"
+
+  caption:
+    dtype: "string"
+    nullable: false
+    default: ""
+    description: "Full textual caption accompanying the post"
+
+  hashtag_list:
+    dtype: "list[string]"
+    nullable: false
+    default: []
+    description: "Extracted hashtags from the post caption"
+
+  # Post-publication signals (STRICTLY FOR TARGETS / CALIBRATION ONLY - PROHIBITED IN X)
+  likes:
+    dtype: "int64"
+    nullable: false
+    default: 0
+    description: "Observed public like count"
+
+  comments:
+    dtype: "int64"
+    nullable: false
+    default: 0
+    description: "Observed public comment count"
+
+  shares:
+    dtype: "int64"
+    nullable: false
+    default: 0
+    description: "Observed share count (play/repost count where applicable)"
+
+  saves:
+    dtype: "float64"
+    nullable: true
+    description: "Observed or calibrated save count"
+
+  reach:
+    dtype: "float64"
+    nullable: true
+    description: "Observed or calibrated reach / unique audience count"
+
+  views:
+    dtype: "int64"
+    nullable: true
+    description: "Observed video play count / views (TikTok play_count)"
+
+  impressions:
+    dtype: "int64"
+    nullable: true
+    description: "Total impressions (Tier A Insights metric)"
+
+  # Provenance & Training Weights (P5 Compliance)
+  data_source:
+    dtype: "string"
+    enum: "data_source"
+    nullable: false
+    description: "Originating tier and dataset source"
+
+  saves_source:
+    dtype: "string"
+    enum: "metric_source"
+    nullable: false
+    default: "observed"
+    description: "Provenance indicator for saves: observed (Tier A/B) vs calibrated (Tier C)"
+
+  reach_source:
+    dtype: "string"
+    enum: "metric_source"
+    nullable: false
+    default: "observed"
+    description: "Provenance indicator for reach: observed (Tier A/B) vs calibrated (Tier C)"
+
+  sample_weight:
+    dtype: "float64"
+    nullable: false
+    default: 1.0
+    description: "Sample weight during model training: 1.0 for observed, 0.5 for calibrated"

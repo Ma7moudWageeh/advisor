@@ -1,0 +1,153 @@
+# ==============================================================================
+# AdVisor — System Operating Rules & Engineering Directives (.cursorrules)
+# Version: 1.0.0 | Status: Active & Binding
+# Source of Truth: docs/04_system_architecture_and_specs.md & docs/02_brand_guidelines.md
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. BINDING ENGINEERING PRINCIPLES (P1 - P6)
+# ------------------------------------------------------------------------------
+# These 6 principles are non-negotiable architectural invariants across all code.
+
+P1_CODE_CALCULATES_AI_EXPLAINS:
+  rule: >
+    LLMs must NEVER generate, estimate, optimize, or hallucinate quantitative metrics,
+    optimal posting hours/days, format percentages, or confidence scores.
+  implementation:
+    - Quantitative scoring is strictly deterministic via tabular ML (LightGBM) and 504-candidate grid search (24h x 7d x 3 formats).
+    - Format mix calculation is strictly deterministic via constrained softmax with 0.10 floor (format_mix.py).
+    - LLMs only receive deterministic ML output as read-only JSON payloads to explain and structure content blueprints.
+    - All LLM outputs must be verified by `numeric_guard`; reject any LLM-emitted number not present in the input payload.
+
+P2_REAL_DATA_ONLY:
+  rule: >
+    Synthetic datasets (e.g. generated Kaggle files) are strictly blocked from the training pipeline.
+  implementation:
+    - Ingestion accepts only verified 3-Tier Multi-Source Real Data:
+        * Tier A: Instagram Insights Anchor (e.g. 119-post anchor dataset; calibration only).
+        * Tier B: TikTok Open Corpus (e.g. Shofo 50k, TikTok-200K, TikTok-10M subset).
+        * Tier C: Public Instagram Metadata (e.g. Spanish influencers, Apify archive, live-pull JSONL).
+    - `schema_validator` strictly rejects rows lacking a registered `data_source`.
+    - CI tests must grep datasets and manifests for blocked synthetic sources.
+
+P3_ZERO_DATA_LEAKAGE:
+  rule: >
+    The predictor matrix X is restricted strictly to the frozen 18 pre-publication features.
+    Post-publication signals are strictly prohibited from entering X.
+  implementation:
+    - Prohibited from X: `likes`, `comments`, `shares`, `saves`, `reach`, `impressions`, `views`.
+    - Post-publication signals can only be used in targets (S_reach, S_save, S_loyalty) or Tier A calibration models.
+    - `feature_builder.FEATURE_COLUMNS` is a frozen allow-list of exactly 18 columns:
+        1. niche_te
+        2. sin_hour
+        3. cos_hour
+        4. sin_dow
+        5. cos_dow
+        6. is_weekend
+        7. is_reel
+        8. is_carousel
+        9. is_static_image
+        10. hook_length_chars
+        11. hook_word_count
+        12. hook_has_number
+        13. hook_has_question
+        14. hook_has_exclamation
+        15. total_caption_words
+        16. hashtag_count
+        17. hashtag_density
+        18. is_tiktok
+    - Unit tests (`test_feature_leakage.py`) must assert that no post-publication column can ever enter X.
+
+P4_THREE_INDEPENDENT_ENSEMBLES:
+  rule: >
+    Maintain three independent LightGBM ensembles, one per campaign goal, with separate
+    artifacts, separate target encoders, and separate hyperparameters.
+  implementation:
+    - Reach & Discovery: S_reach = ln(1 + Reach / (Followers + 1.0))
+    - Engagement & Saves: S_save = Saves / (Likes + Saves + 10.0)
+    - Audience Loyalty: S_loyalty = (3.0 * Shares + 2.0 * Comments) / (Likes + 10.0)
+    - Each ensemble consists of K=10 bagged mean models + P10/P90 quantile heads.
+    - Target standardization is applied within (platform, business_niche, follower_bucket) groups.
+
+P5_DATA_PROVENANCE_AND_WEIGHTING:
+  rule: >
+    Observed and calibrated data must carry explicit provenance tags and differential weights.
+  implementation:
+    - Observed records (Tier A, Tier B): sample_weight = 1.0, saves_source = "observed".
+    - Calibrated records (Tier C): sample_weight = 0.5, saves_source = "calibrated".
+    - `saves_source`, `reach_source`, and `sample_weight` columns persist throughout the pipeline.
+    - API endpoints and UI components must surface `data_provenance` transparently.
+
+P6_CLOSED_LOOP_LOGGING:
+  rule: >
+    Every strategy recommendation must persist predictions with a `strategy_id` to enable
+    Phase 4 residual evaluation and continuous learning.
+  implementation:
+    - `POST /api/v1/strategy/recommend` writes to `strategies`, `strategy_payloads`, and stores the full 504-candidate grid in `predictions`.
+    - `POST /api/v1/feedback/log-actuals` calculates residuals (residual = actual_normalized - predicted_normalized) using identical formulas.
+    - Logged actuals never feed live inference X (P3); they feed offline residual models only.
+
+# ------------------------------------------------------------------------------
+# 2. BRAND & DESIGN TOKENS (THE 60-30-10 RULE)
+# ------------------------------------------------------------------------------
+# Strictly adhere to docs/02_brand_guidelines.md and specs section 4 when generating frontend code.
+
+DESIGN_SYSTEM:
+  palette_60_30_10:
+    surfaces_60_percent:
+      canvas_background: "#0B0F19"     # --av-bg-deep (Main app background)
+      card_surface: "#111827"          # --av-surface (Floating cards, panels, modules)
+      borders_strokes: "#1F2937"       # --av-border (Dividers, outlines, subtle frames)
+      text_primary: "#F9FAFB"          # --av-text (Headings, primary metrics, high contrast)
+      text_muted: "#9CA3AF"            # --av-text-muted (Labels, secondary text, metadata)
+      rule: "Never saturate large containers with raw color gradients. Dark mode is primary."
+
+    structure_30_percent:
+      gradient: "linear-gradient(135deg, #2563EB 0%, #6366F1 50%, #9333EA 100%)"
+      royal_blue: "#2563EB"            # --av-blue (Wave start: data & trust)
+      electric_indigo: "#6366F1"       # --av-indigo (Wave midpoint: AI intelligence)
+      vibrant_violet: "#9333EA"        # --av-violet (Wave end: creative momentum)
+      application: >
+        3-step workflow progress bar, active navigation tabs, interactive card borders,
+        timeline connectors, timing heatmap cell intensity scale (blue -> indigo -> violet),
+        SHAP importance bars, format split segments.
+
+    accent_10_percent:
+      neon_coral: "#FF3366"            # --av-coral (Inner chevron: growth peak & high intent)
+      restricted_allowed_uses_only:
+        - "Primary action CTAs: 'Generate Strategy' and 'Auto-Schedule'"
+        - "3-Second Hook badges and hook text underline accents in Content Blueprint"
+        - "Rank-1 peak data point (single peak cell in 7x24 heatmap, peak dot in top windows, peak marker in calendar)"
+        - "Live failure/alert badges in validation status"
+      forbidden_everywhere_else: true
+
+  typography:
+    english_headings_and_metrics: "Plus Jakarta Sans, fallback Inter (weights: 700, 800)"
+    english_body: "Inter (weights: 400, 500)"
+    arabic_headings_and_body: "Cairo, fallback Tajawal (weights: 600, 700)"
+    telemetry_formulas_timestamps: "JetBrains Mono, fallback Fira Code (weights: 400, 500)"
+    rtl_support: "Full RTL support for Arabic locale (`dir=rtl`), using Tailwind logical properties (ms-*, me-*, ps-*, pe-*)."
+
+# ------------------------------------------------------------------------------
+# 3. EXECUTION & PHASING WORKFLOW
+# ------------------------------------------------------------------------------
+# Work proceeds strictly sequentially through Section 5 implementation phases.
+# No phase may begin until the preceding phase's verification exit gate passes.
+
+WORKFLOW_CONSTRAINTS:
+  - Phase execution order: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13.
+  - Never skip verification exit gates.
+  - Automated tests (e.g. `pytest`, contract checks, schema validators) must run green.
+  - A live `TRACKING.md` file in the root workspace must be maintained to record phase status, deliverables, and test outcomes.
+  - Never fabricate numbers, links, or file paths; reference frozen specifications in `docs/`.
+
+# ------------------------------------------------------------------------------
+# 4. ADR-01: MODULAR V1 RELEASE & FUTURE AUTOMATION HOOKS
+# ------------------------------------------------------------------------------
+# Non-destructive modular phasing for v1.0 core delivery:
+# - v1.0 Core Scope: Surfaces ML Strategy Intelligence Dashboard + Automation & Queue Payload Exporter.
+# - Deferred to v1.1: Interactive Blueprint Studio and Calendar manual editing UIs are deferred to v1.1.
+# - Non-Destructive Invariant: Backend services (/blueprint/generate, /scheduler/plan, /feedback/log-actuals),
+#   database tables, API routes, and TypeScript contracts remain 100% active and verified in headless mode.
+# - Frontend uses feature flags (ENABLE_V2_STUDIO_UI=false, ENABLE_V2_SCHEDULER_UI=false) to maintain
+#   extensibility hooks without breaking v1.0 focus.
