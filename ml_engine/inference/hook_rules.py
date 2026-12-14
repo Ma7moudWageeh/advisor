@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Data-Backed Hook Rules Engine.
+"""AdVisor ML Engine: Data-Backed Hook Rules Engine.
 
 Derives data-backed hook and caption rules from TreeSHAP stats with bootstrap 95% CI gating:
 A rule is emitted only if its 95% CI strictly excludes zero and support count meets threshold.

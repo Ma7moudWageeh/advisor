@@ -1,6 +1,6 @@
-"""AdVisor Backend — Unit Tests for Decoupled OpenAI-Compatible LLM Client & Status Endpoint.
+"""AdVisor Backend: Unit Tests for Decoupled OpenAI-Compatible LLM Client & Status Endpoint.
 
-Verifies (with mocked httpx transports — zero live network calls):
+Verifies (with mocked httpx transports and zero live network calls):
 - Disabled / unconfigured state returns safe status without errors.
 - Valid OpenAI-compatible chat completion parsing and request headers/payload.
 - Timeout, network, and HTTP 4xx/5xx error wrapping into LLMClientError.

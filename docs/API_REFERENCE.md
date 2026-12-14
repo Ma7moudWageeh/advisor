@@ -198,7 +198,7 @@ curl -X POST http://localhost:8000/api/v1/content-plan/posts/<POST_ID>/regenerat
 ### 5. Interactive Content Calendar & Automation Queue
 
 #### `POST /api/v1/calendar/schedule`
-Commits approved or explicitly listed posts (`post_ids`)—or all posts when `approve_all: true`—into the Content Calendar with `queue_status` (`"scheduled"` or `"published_queued"`).
+Commits approved or explicitly listed posts (`post_ids`), or all posts when `approve_all: true`, into the Content Calendar with `queue_status` (`"scheduled"` or `"published_queued"`).
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/calendar/schedule \

@@ -1,4 +1,4 @@
-"""AdVisor Backend — AI Content Plan API Endpoints.
+"""AdVisor Backend: AI Content Plan API Endpoints.
 
 Endpoints:
 - POST /api/v1/content-plan/generate

@@ -1,4 +1,4 @@
-"""AdVisor Backend — Feedback Logging & Residual Evaluation Service.
+"""AdVisor Backend: Feedback Logging & Residual Evaluation Service.
 
 Implements:
 1. Idempotent logging via unique Idempotency-Key.

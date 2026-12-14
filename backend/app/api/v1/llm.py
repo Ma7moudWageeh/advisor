@@ -1,4 +1,4 @@
-"""AdVisor Backend — LLM Gateway Status & Readiness Endpoints."""
+"""AdVisor Backend: LLM Gateway Status & Readiness Endpoints."""
 
 from typing import Optional
 from fastapi import APIRouter, Depends

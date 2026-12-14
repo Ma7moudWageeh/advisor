@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Artifact Loader & Version Resolver.
+"""AdVisor ML Engine: Artifact Loader & Version Resolver.
 
 Resolves and deserializes trained models, encoders, and normalizer statistics.
 Verifies schema hash compatibility against FEATURE_COLUMNS before serving.

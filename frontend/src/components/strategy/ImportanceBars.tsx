@@ -77,7 +77,7 @@ export const ImportanceBars: React.FC<ImportanceBarsProps> = ({
                   <span className="font-heading font-bold text-slate-800">{meta.label}</span>
                   {meta.description && (
                     <span className="hidden sm:inline text-slate-500">
-                      — {meta.description}
+                      · {meta.description}
                     </span>
                   )}
                 </div>

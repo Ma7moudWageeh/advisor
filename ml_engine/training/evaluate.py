@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Model Evaluation & Diagnostics.
+"""AdVisor ML Engine: Model Evaluation & Diagnostics.
 
 Computes GroupKFold cross-validation metrics across observed vs calibrated partitions
 and benchmarks models against global-mean and niche-mean baselines.

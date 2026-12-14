@@ -1,5 +1,5 @@
 /**
- * AdVisor — Modular Feature Flags (ADR-01)
+ * AdVisor: Modular Feature Flags (ADR-01)
  * Controls navigation exposure between v1.0 Core ML Strategy + Queue Exporter
  * and future v1.1 Interactive Studio & Calendar workflows.
  */

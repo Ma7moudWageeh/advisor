@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Format Mix Optimizer Unit Tests.
+"""AdVisor ML Engine: Format Mix Optimizer Unit Tests.
 
 Enforces:
 - Every format share p_f >= floor (default floor = 0.10).

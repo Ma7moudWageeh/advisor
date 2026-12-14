@@ -1,4 +1,4 @@
-"""AdVisor Backend — Blueprint API Endpoints.
+"""AdVisor Backend: Blueprint API Endpoints.
 
 Implements POST /api/v1/blueprint/generate and GET /api/v1/blueprint/{blueprint_id}.
 Reference: docs/04_system_architecture_and_specs.md §3.2.

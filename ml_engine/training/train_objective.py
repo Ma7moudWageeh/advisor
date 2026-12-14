@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Single Objective Ensemble Trainer.
+"""AdVisor ML Engine: Single Objective Ensemble Trainer.
 
 Trains K=10 bagged LightGBM mean regressors + P10/P90 quantile heads
 for one independent campaign target objective (P4).

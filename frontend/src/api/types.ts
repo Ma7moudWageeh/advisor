@@ -1,5 +1,5 @@
 /**
- * AdVisor — Typed API Schemas & Contracts
+ * AdVisor: Typed API Schemas & Contracts
  * Synchronized with backend OpenAPI schemas (P1, P3, P5, P6 compliance)
  */
 

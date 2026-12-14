@@ -1,5 +1,5 @@
 # ==============================================================================
-# AdVisor Frontend — Production Multi-Stage Dockerfile (Frontend Context)
+# AdVisor Frontend: Production Multi-Stage Dockerfile (Frontend Context)
 # ==============================================================================
 
 # Stage 1: Build Vite Production Bundle

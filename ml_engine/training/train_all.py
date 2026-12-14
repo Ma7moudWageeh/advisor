@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Full Training Orchestrator & Artifact Registry.
+"""AdVisor ML Engine: Full Training Orchestrator & Artifact Registry.
 
 Trains three independent LightGBM ensembles (S_reach, S_save, S_loyalty)
 with K=10 bagging and quantile intervals (P4).

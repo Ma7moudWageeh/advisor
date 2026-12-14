@@ -1,4 +1,4 @@
-"""AdVisor Backend — Arabic Blueprint Prompt Templates.
+"""AdVisor Backend: Arabic Blueprint Prompt Templates.
 
 Reference: docs/04_system_architecture_and_specs.md §3.2.
 Enforces P1 (Code calculates, AI explains) in Arabic with prompt injection safety.

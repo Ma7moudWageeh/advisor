@@ -1,9 +1,9 @@
-# AdVisor — Multi-Agent Engineering Directives & Operating Rules (AGENTS.md)
+# AdVisor: Multi-Agent Engineering Directives & Operating Rules (AGENTS.md)
 
 > **Document Status:** Permanent Architectural Directives  
 > **Authority Level:** Mandatory / Invariant  
 > **Single Source of Truth:** `docs/04_system_architecture_and_specs.md` & `docs/02_brand_guidelines.md`  
-> **Project Scope:** AdVisor — Smart Social Media Strategy Assistant  
+> **Project Scope:** AdVisor: Smart Social Media Strategy Assistant  
 
 ---
 
@@ -176,10 +176,10 @@ flowchart TD
 11. **Phase 10 (Frontend Foundation):**
     - Deliverables: Design tokens (`tokens.ts`), Tailwind preset, font loaders, API client, `AppShell`, brand components (`LogoMark`, `HookBadge`).
     - Exit Gate: Dark/light token contrast checks pass (§4.1); Arabic RTL layout renders correctly; generated TypeScript API types compile.
-12. **Phase 11 (Frontend Step 1 — Strategy UI):**
+12. **Phase 11 (Frontend Step 1: Strategy UI):**
     - Deliverables: `StrategyForm`, 7x24 `TimingHeatmap`, `TopWindowsList`, `FormatSplitDonut`, `ImportanceBars`, `HookRulesPanel`, `ProvenanceNotice`.
     - Exit Gate: End-to-end rendering from live `/strategy/recommend`; Neon Coral strictly limited to CTA, hook badges, and rank-1 peak cell; floor marker visible.
-13. **Phase 12 (Frontend Streamlining, Feature-Flagged Shell & Automation Queue Exporter — ADR-01):**
+13. **Phase 12 (Frontend Streamlining, Feature-Flagged Shell & Automation Queue Exporter, ADR-01):**
     - Deliverables: Feature-flagged shell (`ENABLE_V2_STUDIO_UI=false`, `ENABLE_V2_SCHEDULER_UI=false`), `AutomationQueuePanel`, headless API indicator, queue JSON exporter.
     - Exit Gate: Feature flags toggle navigation smoothly; queue payload exports valid `strategy_id`, ranked slots, and format quotas; headless backend APIs remain 100% active; 60-30-10 governance passes.
 14. **Phase 13 (Integration, Hardening & Demo):**

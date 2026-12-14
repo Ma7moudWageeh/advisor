@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — TreeSHAP Attribution & Feature Family Importance Unit Tests.
+"""AdVisor ML Engine: TreeSHAP Attribution & Feature Family Importance Unit Tests.
 
 Enforces:
 - TreeSHAP feature families (timing, format, hook, hashtags, niche) sum strictly to 1.0.

@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Automated Niche Assigner.
+"""AdVisor ML Engine: Automated Niche Assigner.
 
 Assigns canonical business niches to unlabeled posts using the multi-lingual
 lexicon in data/seeds/niche_keywords.yaml. Enforces confidence thresholds

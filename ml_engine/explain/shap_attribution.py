@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — TreeSHAP Attribution & Family Importance Service.
+"""AdVisor ML Engine: TreeSHAP Attribution & Family Importance Service.
 
 Computes TreeSHAP feature contributions across bagged LightGBM ensembles
 using high-performance native tree traversal, aggregated by feature families.

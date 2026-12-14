@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Core Architectural Constants & Allow-Lists.
+"""AdVisor ML Engine: Core Architectural Constants & Allow-Lists.
 
 Single source of truth for the frozen 18 pre-publication feature matrix,
 canonical business enums, sample weights, and data tier sources.

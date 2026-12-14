@@ -1,4 +1,4 @@
-"""AdVisor Backend — Health & Telemetry Endpoint Tests.
+"""AdVisor Backend: Health & Telemetry Endpoint Tests.
 
 Verifies:
 - GET /api/v1/health returns 200 OK with connected database.

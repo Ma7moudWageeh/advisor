@@ -1,6 +1,6 @@
 # 04_system_architecture_and_specs.md
 
-> **Project:** AdVisor — Smart Social Media Strategy Assistant
+> **Project:** AdVisor: Smart Social Media Strategy Assistant
 > **Document role:** Single source of truth for repository layout, data/execution flow, API contracts, frontend design system, and build order.
 > **Depends on:** `advisor_project_proposal.md`, `advisor_brand_guidelines.md`, `03_ml_data_blueprint.md`
 > **Spec version:** 1.0 | **Status:** Approved for Phase 0 scaffolding
@@ -355,7 +355,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 
 ---
 
-### 3.1 `POST /api/v1/strategy/recommend` — Deterministic ML output (no LLM)
+### 3.1 `POST /api/v1/strategy/recommend`: Deterministic ML output (no LLM)
 
 **Request**
 
@@ -484,7 +484,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 
 ---
 
-### 3.2 `POST /api/v1/blueprint/generate` — Downstream LLM output
+### 3.2 `POST /api/v1/blueprint/generate`: Downstream LLM output
 
 **Request**
 
@@ -570,7 +570,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 
 ---
 
-### 3.3 `POST /api/v1/scheduler/plan` — Calendar slot allocation
+### 3.3 `POST /api/v1/scheduler/plan`: Calendar slot allocation
 
 **Request**
 
@@ -645,7 +645,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 
 ---
 
-### 3.4 `POST /api/v1/feedback/log-actuals` — Phase 4 closed-loop logging
+### 3.4 `POST /api/v1/feedback/log-actuals`: Phase 4 closed-loop logging
 
 **Headers:** `Idempotency-Key: <uuid>` (required; repeated key returns the original response).
 
@@ -754,7 +754,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 | `--av-blue` | `#2563EB` | Wave start (30%) |
 | `--av-indigo` | `#6366F1` | Wave midpoint (30%) |
 | `--av-violet` | `#9333EA` | Wave end (30%) |
-| `--av-coral` | `#FF3366` | Accent (10%) — restricted use only |
+| `--av-coral` | `#FF3366` | Accent (10%), restricted use only |
 | `--av-gradient` | `linear-gradient(135deg, #2563EB 0%, #6366F1 50%, #9333EA 100%)` | Headers, progress, active outlines |
 | Light mode: `--av-l-bg` `#FFFFFF`, `--av-l-surface` `#F8FAFC`, `--av-l-border` `#E2E8F0`, `--av-l-text` `#0F172A`, `--av-l-text-2` `#64748B` | | Print, exported docs, marketing |
 
@@ -774,7 +774,7 @@ During the 504-slot grid, hook/caption features are held at **niche-platform med
 
 ### 4.2 The 60-30-10 Rule Applied Per View
 
-| View / Component | 60% (dominant surface) | 30% (wave spectrum) | 10% (Neon Coral — allowed uses only) |
+| View / Component | 60% (dominant surface) | 30% (wave spectrum) | 10% (Neon Coral, allowed uses only) |
 |------------------|------------------------|---------------------|--------------------------------------|
 | **AppShell / SideNav** | `#0B0F19` canvas, `#111827` nav | Active tab underline and 3-step progress in gradient | Notification badge only |
 | **StrategyForm** | Card `#111827`, border `#1F2937` | Focus rings and selected goal outline in gradient | **"Generate Strategy"** primary button |

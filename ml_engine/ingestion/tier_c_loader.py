@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Tier C Ingestion Loader.
+"""AdVisor ML Engine: Tier C Ingestion Loader.
 
 Loads Public Instagram Metadata (e.g. Spanish influencers dataset, Apify archive).
 Provides format variation across Reel, Carousel, and Static image.

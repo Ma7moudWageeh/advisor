@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Candidate Grid & Window Ranker Unit Tests.
+"""AdVisor ML Engine: Candidate Grid & Window Ranker Unit Tests.
 
 Enforces:
 - Grid size is strictly 504 (24 hours x 7 days x 3 formats).

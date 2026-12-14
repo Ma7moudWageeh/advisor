@@ -1,5 +1,5 @@
 /**
- * AdVisor — Design Tokens & Brand System
+ * AdVisor: Design Tokens & Brand System
  * Source of truth: docs/02_brand_guidelines.md & docs/04_system_architecture_and_specs.md §4.1
  */
 
@@ -13,9 +13,9 @@ export const COLOR_TOKENS = {
   textMuted: "#64748B",   // Slate muted text
 
   // The Wave Spectrum (30% Structural & Informational)
-  blue: "#2563EB",        // Royal Blue — Wave Start
-  indigo: "#6366F1",      // Electric Indigo — Wave Transition / Midpoint
-  violet: "#9333EA",      // Vibrant Violet — Wave End
+  blue: "#2563EB",        // Royal Blue: Wave Start
+  indigo: "#6366F1",      // Electric Indigo: Wave Transition / Midpoint
+  violet: "#9333EA",      // Vibrant Violet: Wave End
   waveGradient: "linear-gradient(135deg, #2563EB 0%, #6366F1 50%, #9333EA 100%)",
 
   // High-Impact Accent (10% Strictly Reserved)

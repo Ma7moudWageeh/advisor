@@ -1,4 +1,4 @@
-"""AdVisor Backend — Strategy Recommendation API & Invariant Integration Tests.
+"""AdVisor Backend: Strategy Recommendation API & Invariant Integration Tests.
 
 Enforces:
 - End-to-end OpenAPI contract compliance (docs/04_system_architecture_and_specs.md §3.1).

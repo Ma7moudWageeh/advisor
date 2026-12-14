@@ -1,4 +1,4 @@
-"""AdVisor — End-to-End System Integration & Hardening Test Suite (Phase 13).
+"""AdVisor: End-to-End System Integration & Hardening Test Suite (Phase 13).
 
 Validates the full enterprise lifecycle across all 4 headless backend subsystems:
 1. System Health & Artifact Readiness (GET /api/v1/health & GET /api/v1/model-info)

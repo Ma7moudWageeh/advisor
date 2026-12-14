@@ -1,4 +1,4 @@
-"""AdVisor Backend — Feedback Logging & Residual API Tests.
+"""AdVisor Backend: Feedback Logging & Residual API Tests.
 
 Enforces:
 - P6 Mandate (Closed-loop logging of prediction residuals).

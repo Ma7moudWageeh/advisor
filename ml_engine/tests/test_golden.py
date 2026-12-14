@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Golden Fixture Regression Test.
+"""AdVisor ML Engine: Golden Fixture Regression Test.
 
 Ensures that end-to-end StrategyPredictor output matches the deterministic
 golden reference payload data/seeds/golden_expected.json.

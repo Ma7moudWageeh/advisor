@@ -1,4 +1,4 @@
-"""AdVisor Backend — Main FastAPI Application Entrypoint.
+"""AdVisor Backend: Main FastAPI Application Entrypoint.
 
 Configures lifespan initialization (database schema & ML artifact caching),
 CORS, request tracing, router mounting, and uniform error handlers.

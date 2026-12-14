@@ -1,4 +1,4 @@
-"""AdVisor Backend — Common Schemas & Enums.
+"""AdVisor Backend: Common Schemas & Enums.
 
 Reference: docs/04_system_architecture_and_specs.md §2.1, §3.1.
 """

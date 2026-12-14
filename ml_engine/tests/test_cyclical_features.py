@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 2 Cyclical Temporal Feature Tests.
+"""AdVisor ML Engine: Phase 2 Cyclical Temporal Feature Tests.
 
 Exit Gate Verification:
 1. Hour 23 and Hour 0 are close neighbors in cyclical Euclidean space (distance ≈ 0.26).

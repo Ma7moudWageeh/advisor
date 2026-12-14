@@ -1,5 +1,5 @@
 /**
- * AdVisor — Typed API Client
+ * AdVisor: Typed API Client
  * Connects frontend UI to FastAPI backend v1 endpoints.
  */
 import type {

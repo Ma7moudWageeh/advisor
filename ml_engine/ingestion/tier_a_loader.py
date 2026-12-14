@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Tier A Ingestion Loader.
+"""AdVisor ML Engine: Tier A Ingestion Loader.
 
 Loads the real Instagram Insights export (119-post anchor dataset).
 Maps native columns to canonical Unified Schema.

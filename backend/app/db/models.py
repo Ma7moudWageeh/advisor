@@ -1,4 +1,4 @@
-"""AdVisor Backend — SQLAlchemy Persistence Models.
+"""AdVisor Backend: SQLAlchemy Persistence Models.
 
 Encodes the complete persistence schema defined in docs/04_system_architecture_and_specs.md §3.5.
 Guarantees P6: Closed-loop logging of strategies and full 504-candidate prediction grids.

@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Deterministic Target Builder.
+"""AdVisor ML Engine: Deterministic Target Builder.
 
 Implements the three verbatim target formulations from blueprint §5 and spec §2.3:
 1. Reach & Discovery: S_reach = ln(1 + reach / (follower_count + 1.0))

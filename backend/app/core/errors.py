@@ -1,4 +1,4 @@
-"""AdVisor Backend — Error Types and Uniform Error Envelopes.
+"""AdVisor Backend: Error Types and Uniform Error Envelopes.
 
 Reference: docs/04_system_architecture_and_specs.md §1 (backend/app/core/errors.py).
 """

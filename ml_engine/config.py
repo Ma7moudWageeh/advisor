@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Configuration Settings.
+"""AdVisor ML Engine: Configuration Settings.
 
 Encapsulates typed settings, paths, seeds, K-bagging count, smoothing parameters,
 and format mix floors. Uses Pydantic Settings with robust fallback support.

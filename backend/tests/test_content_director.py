@@ -1,4 +1,4 @@
-"""AdVisor Backend — AI Content Director & Interactive Calendar Tests.
+"""AdVisor Backend: AI Content Director & Interactive Calendar Tests.
 
 Uses mocked httpx transports (zero live network calls) to verify:
 1. Weekly content plan generation from LightGBM strategy output (mocked Groq JSON & fallback).
@@ -89,7 +89,7 @@ def _build_format_faithful_body(fmt: str, idx: int) -> str:
         "Slide 1 (Cover): 5 timeless neutral combinations for warm evenings.\nSlide 2: Pair sand trousers with crisp white shirt.\nSlide 3: Layer olive overshirt for breezy nights.\nSlide 4 (CTA): Save for weekend styling.",
         "Slide 1 (Cover): 4 fabric myths that ruin summer comfort.\nSlide 2: Why heavy synthetics trap midday heat.\nSlide 3: Breathable weave breathability breakdown.\nSlide 4 (CTA): Share with a friend shopping for summer.",
         "Slide 1 (Cover): Inside our zero-plastic eco packaging promise.\nSlide 2: Compostable tissue paper and soy ink.\nSlide 3: Reusable cotton travel drawstring bag.\nSlide 4 (CTA): Tell us what sustainability detail matters most.",
-        "Slide 1 (Cover): Capsule wardrobe math — 6 pieces, 14 distinct outfits.\nSlide 2: Mix tailored shorts with relaxed camp collar.\nSlide 3: Dress up neutral trousers with leather belt.\nSlide 4 (CTA): Save this formula for travel season.",
+        "Slide 1 (Cover): Capsule wardrobe math: 6 pieces, 14 distinct outfits.\nSlide 2: Mix tailored shorts with relaxed camp collar.\nSlide 3: Dress up neutral trousers with leather belt.\nSlide 4 (CTA): Save this formula for travel season.",
         "Slide 1 (Cover): First-time buyer FAQ answered honestly.\nSlide 2: Free 14-day size exchange policy.\nSlide 3: Cash on delivery and card checkout options.\nSlide 4 (CTA): DM us your height for instant fit advice.",
     ]
     static_scripts = [
@@ -114,7 +114,7 @@ def _make_mock_groq_plan_client() -> OpenAICompatibleLLMClient:
         ("Welcome to our breathable summer studio", "Introduce our minimalist philosophy"),
         ("3 ways to pack light for coastal weekends", "Deliver a quick packing win"),
         ("Inside our fabric workshop: how we test seams", "Build behind-the-scenes trust"),
-        ("Stop ironing linen wrong — try this steam trick", "Correct a common garment care mistake"),
+        ("Stop ironing linen wrong, try this steam trick", "Correct a common garment care mistake"),
         ("Which neutral palette fits your closet: sand or ivory?", "Spark community comments"),
         ("Ready for your capsule upgrade? Here is how to order", "Share a soft offer next step"),
     ]
@@ -364,7 +364,7 @@ def test_duplicate_format_mismatch_and_brief_echo_trigger_targeted_repair():
                 },
             )
 
-        # Call #2: targeted repair — assert DO NOT REPEAT list is passed and return clean unique posts
+        # Call #2: targeted repair (assert DO NOT REPEAT list is passed and return clean unique posts)
         repair_data = json.loads(user_msg)
         assert len(repair_data["already_accepted_hooks_DO_NOT_REPEAT"]) == 1
         repaired_posts = []

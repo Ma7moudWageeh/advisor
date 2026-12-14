@@ -1,4 +1,4 @@
-"""AdVisor Backend — LLM Validation Guards.
+"""AdVisor Backend: LLM Validation Guards.
 
 Enforces:
 - P1: Code Calculates, AI Explains via numeric_guard (strictly rejects hallucinated stats).

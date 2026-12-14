@@ -1,4 +1,4 @@
-"""AdVisor Backend — Blueprint Generation API & Validation Guard Tests.
+"""AdVisor Backend: Blueprint Generation API & Validation Guard Tests.
 
 Enforces:
 - P1: Code Calculates, AI Explains via numeric_guard.

@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Group Cross-Validation Splitting.
+"""AdVisor ML Engine: Group Cross-Validation Splitting.
 
 Splits datasets by account_id using GroupKFold to strictly prevent
 data leakage across accounts in training and validation folds.

@@ -1,5 +1,5 @@
 /**
- * AdVisor — Natural Bilingual Localization Dictionary (English & Arabic)
+ * AdVisor: Natural Bilingual Localization Dictionary (English & Arabic)
  * Consumer-grade SaaS copy with zero technical/ML jargon and full RTL parity.
  */
 

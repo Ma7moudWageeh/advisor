@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Calibration Application Pipeline.
+"""AdVisor ML Engine: Calibration Application Pipeline.
 
 Fits Hurdle saves and Ridge reach models on Tier A (Instagram Insights anchor),
 predicts and imputes missing targets for Tier C (Public Instagram metadata),

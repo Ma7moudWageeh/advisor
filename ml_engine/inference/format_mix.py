@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Constrained Format Mix Optimizer.
+"""AdVisor ML Engine: Constrained Format Mix Optimizer.
 
 Calculates deterministic format distribution using temperature-scaled softmax
 constrained by a mandatory diversity floor (floor >= 0.10):

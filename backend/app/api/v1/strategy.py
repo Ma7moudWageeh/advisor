@@ -1,4 +1,4 @@
-"""AdVisor Backend — Strategy Recommendation API Endpoints.
+"""AdVisor Backend: Strategy Recommendation API Endpoints.
 
 Implements POST /api/v1/strategy/recommend (deterministic ML output).
 Reference: docs/04_system_architecture_and_specs.md §3.1.

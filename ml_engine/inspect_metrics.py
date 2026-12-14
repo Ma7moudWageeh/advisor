@@ -24,7 +24,7 @@ def print_separator(title: str = ""):
 
 def run_diagnostics():
     print("=" * 78)
-    print("        AdVisor ML Engine — Model Performance & Data Diagnostics")
+    print("        AdVisor ML Engine: Model Performance & Data Diagnostics")
     print("=" * 78)
 
     # 1. Dataset Breakdown

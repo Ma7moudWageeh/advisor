@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Common Calibration Features.
+"""AdVisor ML Engine: Common Calibration Features.
 
 Extracts post-publication features shared across Tier A (anchor) and Tier C (public)
 to train calibration models for saves and reach.

@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 2 Target Formulas & Group Normalizer Tests.
+"""AdVisor ML Engine: Phase 2 Target Formulas & Group Normalizer Tests.
 
 Exit Gate Verification:
 1. Exact mathematical equality of S_reach, S_save, S_loyalty against hand-computed vectors.

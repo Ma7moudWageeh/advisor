@@ -1,4 +1,4 @@
-"""AdVisor Backend — Blueprint Persistence Repository.
+"""AdVisor Backend: Blueprint Persistence Repository.
 
 Reference: docs/04_system_architecture_and_specs.md §3.5.
 """

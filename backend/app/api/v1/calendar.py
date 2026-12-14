@@ -1,4 +1,4 @@
-"""AdVisor Backend — Interactive Content Calendar & Multi-Platform Queue Endpoints.
+"""AdVisor Backend: Interactive Content Calendar & Multi-Platform Queue Endpoints.
 
 Endpoints:
 - POST /api/v1/calendar/schedule

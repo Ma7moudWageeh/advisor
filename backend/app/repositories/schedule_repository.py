@@ -1,4 +1,4 @@
-"""AdVisor Backend — Schedule Persistence Repository.
+"""AdVisor Backend: Schedule Persistence Repository.
 
 Reference: docs/04_system_architecture_and_specs.md §3.5.
 """

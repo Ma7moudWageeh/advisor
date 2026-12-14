@@ -1,4 +1,4 @@
-"""AdVisor Backend — Strategy Service Orchestrator.
+"""AdVisor Backend: Strategy Service Orchestrator.
 
 Invokes ml_engine deterministic predictor, persists predictions to database,
 and formats response conforming strictly to spec §3.1.

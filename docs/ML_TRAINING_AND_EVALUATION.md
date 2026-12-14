@@ -1,6 +1,6 @@
 # ML Model Training & Scientific Evaluation (`docs/ML_TRAINING_AND_EVALUATION.md`)
 
-AdVisor enforces **Principle P1 (Code Calculates, AI Explains & Structures)**: every timing score, confidence interval, format percentage, and feature importance value is computed deterministically by LightGBM ensembles and TreeSHAP—never by an LLM.
+AdVisor enforces **Principle P1 (Code Calculates, AI Explains & Structures)**: every timing score, confidence interval, format percentage, and feature importance value is computed deterministically by LightGBM ensembles and TreeSHAP, never by an LLM.
 
 ---
 
@@ -59,7 +59,7 @@ Defined as an immutable allow-list in [`ml_engine/constants.py`](../ml_engine/co
 |:---:|:---|:---:|:---|
 | 1 | `niche_te` | `niche` | Smoothed Out-of-Fold Target Encoding of `business_niche`: $\frac{n_c \bar{y}_c + m \bar{y}}{n_c + m}$ with $m = 20.0$ |
 | 2 | `sin_hour` | `timing` | $\sin(2\pi \cdot \text{hour}_{\text{local}} / 24.0)$ in audience local timezone (default `Africa/Cairo`) |
-| 3 | `cos_hour` | `timing` | $\cos(2\pi \cdot \text{hour}_{\text{local}} / 24.0)$ — preserves circular continuity between 23:00 and 00:00 |
+| 3 | `cos_hour` | `timing` | $\cos(2\pi \cdot \text{hour}_{\text{local}} / 24.0)$ (preserves circular continuity between 23:00 and 00:00) |
 | 4 | `sin_dow` | `timing` | $\sin(2\pi \cdot \text{dow}_{\text{local}} / 7.0)$ where `0 = Monday .. 6 = Sunday` |
 | 5 | `cos_dow` | `timing` | $\cos(2\pi \cdot \text{dow}_{\text{local}} / 7.0)$ |
 | 6 | `is_weekend` | `timing` | Binary indicator (`1.0` for Saturday/Sunday, `0.0` otherwise) |
@@ -90,14 +90,14 @@ Defined as an immutable allow-list in [`ml_engine/constants.py`](../ml_engine/co
 
 All metrics below are extracted verbatim from the active production artifact bundle ([`ml_engine/artifacts/v20261101_220213_3ff3cb/model_card.json`](../ml_engine/artifacts/v20261101_220213_3ff3cb/model_card.json)) and [`CalibrationEvaluator`](../ml_engine/calibration/calibration_eval.py).
 
-### 5.1 Stage 3 — Tier A Calibration Models (5-Fold CV, `n = 119`)
+### 5.1 Stage 3: Tier A Calibration Models (5-Fold CV, `n = 119`)
 
 | Calibration Target | Model | 5-Fold CV MAE | 95% Bootstrap CI (MAE) | Mean Baseline MAE | Median Baseline MAE | CV $R^2$ | Beats Baselines |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Instagram Saves** | `HurdleSavesModel` (Log-Linear Ridge OLS + Duan Smearing `1.0643`) | **49.32** | `[38.29, 58.28]` | `96.33` | `87.12` | **0.7086** | Yes (-48.8% vs. mean) |
 | **Instagram Reach** | `RidgeReachModel` (Ridge OLS + Duan Smearing `1.0325`) | **1,353.02** | `[998.84, 1877.08]` | `2,721.80` | `2,360.45` | **0.6364** | Yes (-50.3% vs. mean) |
 
-### 5.2 Stage 7 — Multi-Objective LightGBM Ensembles (5-Fold `AccountGroupKFold`, `n = 167`)
+### 5.2 Stage 7: Multi-Objective LightGBM Ensembles (5-Fold `AccountGroupKFold`, `n = 167`)
 
 Active Bundle: **`v20261101_220213_3ff3cb`** · Feature Schema Hash: **`3ff3cb554c9623d6`** · Trained: `2026-11-01T22:03:08Z`
 
@@ -107,7 +107,7 @@ Active Bundle: **`v20261101_220213_3ff3cb`** · Feature Schema Hash: **`3ff3cb55
 | **Saves** | `S_save_normalized` | `1.7604` | **0.7583** | `2.0358` | `0.7717` | `-3.1909` | **73.65%** |
 | **Loyalty** | `S_loyalty_normalized` | `0.8640` | **0.5052** | `0.9627` | `0.6919` | `-0.2794` | **62.28%** |
 
-> **Honest Diagnostic Note on Single-Account Concentration:** In the compact 167-post MVP bundle, **119 of 167 rows (`71.3%`)** originate from a single Tier A account (`amankharwal_insights`). Under strict zero-leakage `AccountGroupKFold`, the fold holding out that single account must train on only `48` rows from other accounts and predict on all `119` unseen-account rows—driving the elevated `observed_partition_mae` and negative overall $R^2$. By contrast, across the multi-account calibrated partition (`12` distinct brand accounts), every LightGBM ensemble outperforms the global and niche mean baselines (`0.5008 < 0.7486` on Reach, `0.7583 < 0.7717` on Saves, `0.5052 < 0.6919` on Loyalty), and empirical $P_{10}\text{–}P_{90}$ interval coverage reaches `73.65%` on Reach and Saves against the `80%` nominal target. Adding multi-account Tier B/C corpora to `data/raw/` and retraining directly resolves this single-account holdout skew.
+> **Honest Diagnostic Note on Single-Account Concentration:** In the compact 167-post MVP bundle, **119 of 167 rows (`71.3%`)** originate from a single Tier A account (`amankharwal_insights`). Under strict zero-leakage `AccountGroupKFold`, the fold holding out that single account must train on only `48` rows from other accounts and predict on all `119` unseen-account rows, which drives the elevated `observed_partition_mae` and negative overall $R^2$. By contrast, across the multi-account calibrated partition (`12` distinct brand accounts), every LightGBM ensemble outperforms the global and niche mean baselines (`0.5008 < 0.7486` on Reach, `0.7583 < 0.7717` on Saves, `0.5052 < 0.6919` on Loyalty), and empirical $P_{10}\text{–}P_{90}$ interval coverage reaches `73.65%` on Reach and Saves against the `80%` nominal target. Adding multi-account Tier B/C corpora to `data/raw/` and retraining directly resolves this single-account holdout skew.
 
 ---
 

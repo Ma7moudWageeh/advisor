@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Calibration Evaluation Suite.
+"""AdVisor ML Engine: Calibration Evaluation Suite.
 
 Evaluates saves and reach calibration models on Tier A anchor data
 using K-fold cross-validation, baseline comparisons, and bootstrap 95% CIs.

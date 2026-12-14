@@ -1,4 +1,4 @@
-"""AdVisor Backend — Scheduler API Endpoints.
+"""AdVisor Backend: Scheduler API Endpoints.
 
 Implements POST /api/v1/scheduler/plan, GET /api/v1/scheduler/{id}, and GET /api/v1/scheduler/{id}/export.ics.
 Reference: docs/04_system_architecture_and_specs.md §3.3.

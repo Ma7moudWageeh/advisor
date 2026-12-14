@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Optimal Window Ranker & Confidence Estimator.
+"""AdVisor ML Engine: Optimal Window Ranker & Confidence Estimator.
 
 Sorts scored candidate slots descending by predicted score,
 derives lift vs grid mean, UTC hour conversion, and computes confidence score.

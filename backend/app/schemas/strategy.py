@@ -1,4 +1,4 @@
-"""AdVisor Backend — Strategy Request & Response Schemas.
+"""AdVisor Backend: Strategy Request & Response Schemas.
 
 Strictly encodes OpenAPI contract and invariants defined in:
 docs/04_system_architecture_and_specs.md §3.1.

@@ -1,4 +1,4 @@
-"""AdVisor Backend — Pydantic Schemas for AI Content Plans, Editable Posts & Calendar Queue."""
+"""AdVisor Backend: Pydantic Schemas for AI Content Plans, Editable Posts & Calendar Queue."""
 
 from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field, field_validator

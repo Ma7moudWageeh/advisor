@@ -1,4 +1,4 @@
-"""AdVisor Backend — Scheduler API & Calendar Export Integration Tests.
+"""AdVisor Backend: Scheduler API & Calendar Export Integration Tests.
 
 Enforces:
 - P1: Code Calculates, AI Explains (deterministic integer slot allocation).

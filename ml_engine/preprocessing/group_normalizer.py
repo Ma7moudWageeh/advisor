@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Cohort Group Normalizer.
+"""AdVisor ML Engine: Cohort Group Normalizer.
 
 Standardizes target metrics (S_reach, S_save, S_loyalty) within
 (platform, business_niche, follower_bucket) cohorts to eliminate cross-platform

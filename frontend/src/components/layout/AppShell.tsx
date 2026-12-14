@@ -88,7 +88,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       <footer className="bg-white border-t border-slate-200/70 py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <span className="font-heading font-semibold text-slate-600">
-            {t.appName} — {t.appSubtitle}
+            {t.appName}: {t.appSubtitle}
           </span>
           <span className="text-center sm:text-end">{t.tagline}</span>
         </div>

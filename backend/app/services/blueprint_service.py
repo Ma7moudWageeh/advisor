@@ -1,4 +1,4 @@
-"""AdVisor Backend — Blueprint Generation Service.
+"""AdVisor Backend: Blueprint Generation Service.
 
 Orchestrates:
 1. LLM Prompt Construction with prompt injection safeguards.

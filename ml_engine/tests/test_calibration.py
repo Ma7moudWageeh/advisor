@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 3 Calibration & Target Imputation Tests.
+"""AdVisor ML Engine: Phase 3 Calibration & Target Imputation Tests.
 
 Exit Gate Verification:
 1. Hurdle model produces valid non-negative predictions and handles zero-rate fallback.

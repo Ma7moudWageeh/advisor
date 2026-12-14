@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Tier B Ingestion Loader.
+"""AdVisor ML Engine: Tier B Ingestion Loader.
 
 Loads the Open TikTok Corpus (e.g., Shofo 50k, TikTok-200K, TikTok-10M subset).
 Maps:

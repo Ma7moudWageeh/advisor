@@ -1,4 +1,4 @@
-"""AdVisor Backend — Feedback & Residual API Endpoints.
+"""AdVisor Backend: Feedback & Residual API Endpoints.
 
 Implements POST /api/v1/feedback/log-actuals and GET /api/v1/feedback/strategy/{id}/residuals.
 Reference: docs/04_system_architecture_and_specs.md §3.4.

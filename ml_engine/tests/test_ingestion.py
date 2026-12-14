@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 1 Ingestion & Unified Schema Tests.
+"""AdVisor ML Engine: Phase 1 Ingestion & Unified Schema Tests.
 
 Exit Gate Verification for Phase 1:
 1. Schema validation passes on unified_posts.parquet.

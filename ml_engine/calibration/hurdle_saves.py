@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Two-Part Hurdle Saves Calibration Model.
+"""AdVisor ML Engine: Two-Part Hurdle Saves Calibration Model.
 
 Implements two-part Hurdle model for estimating unobserved Instagram saves:
   Part 1: Logistic regression for P(saves > 0 | x)

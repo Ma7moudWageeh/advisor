@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Timezone & Temporal Cyclical Feature Extraction.
+"""AdVisor ML Engine: Timezone & Temporal Cyclical Feature Extraction.
 
 Converts UTC timestamps to local audience timezones (default Africa/Cairo)
 and computes continuous cyclical representations for hour and day-of-week.

@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Linguistic Hook & Caption Extractor.
+"""AdVisor ML Engine: Linguistic Hook & Caption Extractor.
 
 Extracts the 3-second hook (first line / first sentence, max 125 characters)
 and computes linguistic indicators with full bi-lingual support (English and Arabic RTL).

@@ -1,5 +1,5 @@
 /**
- * AdVisor — Tailwind CSS Preset
+ * AdVisor: Tailwind CSS Preset
  * Enforces the 60-30-10 color system, Wave gradient, and typography tokens.
  */
 import type { Config } from "tailwindcss";

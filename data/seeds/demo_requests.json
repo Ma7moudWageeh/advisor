@@ -4,8 +4,8 @@
   "scenarios": [
     {
       "scenario_id": "demo_ecommerce_instagram",
-      "title": "E-Commerce Footwear Brand — Saves & Bookmarking Strategy",
-      "title_ar": "علامة تجارية للأحذية — استراتيجية حفظ المنشورات والمفضلة",
+      "title": "E-Commerce Footwear Brand: Saves & Bookmarking Strategy",
+      "title_ar": "علامة تجارية للأحذية: استراتيجية حفظ المنشورات والمفضلة",
       "business_context": "Mid-tier direct-to-consumer footwear brand driving product catalog retention and high-intent saves for seasonal launches.",
       "request_payload": {
         "platform": "instagram",
@@ -33,8 +33,8 @@
     },
     {
       "scenario_id": "demo_fitness_tiktok",
-      "title": "Boutique Fitness Studio — Viral Reach & Discovery",
-      "title_ar": "أستوديو لياقة بدنية — الوصول الفيروسي والاكتشاف",
+      "title": "Boutique Fitness Studio: Viral Reach & Discovery",
+      "title_ar": "أستوديو لياقة بدنية: الوصول الفيروسي والاكتشاف",
       "business_context": "Emerging micro-influencer fitness studio leveraging algorithmic distribution and dynamic movement reels to capture non-follower audiences.",
       "request_payload": {
         "platform": "tiktok",
@@ -62,8 +62,8 @@
     },
     {
       "scenario_id": "demo_b2b_saas_instagram",
-      "title": "Enterprise B2B SaaS — Executive Loyalty & Community Advocacy",
-      "title_ar": "برمجيات المؤسسات — تعزيز ولاء الجمهور ومجتمع العملاء",
+      "title": "Enterprise B2B SaaS: Executive Loyalty & Community Advocacy",
+      "title_ar": "برمجيات المؤسسات: تعزيز ولاء الجمهور ومجتمع العملاء",
       "business_context": "Mature market-leading MarTech platform fostering thought leadership, peer discussions, and organic brand advocacy.",
       "request_payload": {
         "platform": "instagram",
@@ -91,8 +91,8 @@
     },
     {
       "scenario_id": "demo_creators_tiktok",
-      "title": "Creative Education Influencer — Audience Loyalty & Community Comments",
-      "title_ar": "صانع محتوى تعليمي — ولاء المتابعين والمناقشات المجتمعية",
+      "title": "Creative Education Influencer: Audience Loyalty & Community Comments",
+      "title_ar": "صانع محتوى تعليمي: ولاء المتابعين والمناقشات المجتمعية",
       "business_context": "Design educator building high-retention engagement cycles, comment-driven tutorials, and direct follower interaction.",
       "request_payload": {
         "platform": "tiktok",

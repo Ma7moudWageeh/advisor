@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 4 Training & Model Ensemble Tests.
+"""AdVisor ML Engine: Phase 4 Training & Model Ensemble Tests.
 
 Exit Gate Verification:
 1. Target encoder OOF property: no row sees its own target label during training.

@@ -1,4 +1,4 @@
-"""AdVisor Backend — Decoupled Async OpenAI-Compatible LLM Gateway Client.
+"""AdVisor Backend: Decoupled Async OpenAI-Compatible LLM Gateway Client.
 
 Provides infrastructure readiness for communicating with an external
 OpenAI-compatible API gateway (e.g., OmniRoute, Groq, or Gemini proxy).

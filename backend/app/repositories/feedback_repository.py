@@ -1,4 +1,4 @@
-"""AdVisor Backend — Feedback & Residual Persistence Repository.
+"""AdVisor Backend: Feedback & Residual Persistence Repository.
 
 Reference: docs/04_system_architecture_and_specs.md §3.4, §3.5.
 Guarantees idempotency and closed-loop residual logging (P6).

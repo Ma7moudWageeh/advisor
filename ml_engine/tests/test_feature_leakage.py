@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 0 Feature Leakage & Allow-List Tests.
+"""AdVisor ML Engine: Phase 0 Feature Leakage & Allow-List Tests.
 
 Exit Gate Verification for Phase 0:
 1. FEATURE_COLUMNS contains exactly 18 entries.

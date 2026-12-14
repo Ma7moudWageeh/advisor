@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Feature Family Mapping & Aggregation.
+"""AdVisor ML Engine: Feature Family Mapping & Aggregation.
 
 Aggregates individual feature TreeSHAP attributions into 5 canonical families:
 timing, format, hook, hashtags, niche. Normalizes family shares to sum strictly to 1.0.

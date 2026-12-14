@@ -1,4 +1,4 @@
-"""AdVisor Backend — Provider-Agnostic LLM Client Interface & Implementation.
+"""AdVisor Backend: Provider-Agnostic LLM Client Interface & Implementation.
 
 Supports structured JSON output, mock handlers for testing, and environment-driven providers.
 Reference: docs/04_system_architecture_and_specs.md §1 (client.py), §3.2.

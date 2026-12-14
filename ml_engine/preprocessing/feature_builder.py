@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Pre-Publication Feature Builder.
+"""AdVisor ML Engine: Pre-Publication Feature Builder.
 
 Constructs the frozen 18-column predictor matrix X strictly adhering to
 Zero Data Leakage (Principle P3) and FEATURE_COLUMNS allow-list.

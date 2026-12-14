@@ -1,4 +1,4 @@
-"""AdVisor Backend — Structured Logging.
+"""AdVisor Backend: Structured Logging.
 
 Provides consistent JSON-like or structured log formatting with request_id tracking.
 """

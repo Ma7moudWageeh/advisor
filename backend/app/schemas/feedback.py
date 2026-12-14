@@ -1,4 +1,4 @@
-"""AdVisor Backend — Feedback & Residual Schemas.
+"""AdVisor Backend: Feedback & Residual Schemas.
 
 Encodes the API contract and invariants for POST /api/v1/feedback/log-actuals.
 Reference: docs/04_system_architecture_and_specs.md §3.4.

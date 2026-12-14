@@ -1,4 +1,4 @@
-"""AdVisor Backend — RFC-5545 Compliant iCalendar (.ics) Exporter.
+"""AdVisor Backend: RFC-5545 Compliant iCalendar (.ics) Exporter.
 
 Generates standard iCalendar files for importing into Google Calendar, Apple Calendar, or Outlook.
 Reference: docs/04_system_architecture_and_specs.md §3.3.

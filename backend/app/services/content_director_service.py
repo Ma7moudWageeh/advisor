@@ -1,4 +1,4 @@
-"""AdVisor Backend — AI Content Director Service.
+"""AdVisor Backend: AI Content Director Service.
 
 Bridges deterministic LightGBM ML strategy recommendations with Groq LLM
 to produce editable, persisted 4-part weekly content plans and multi-platform
@@ -180,24 +180,24 @@ def _validate_format_fidelity(fmt: str, visual_body: str) -> Tuple[bool, Optiona
         if _SLIDE_MARKERS_RE.search(body):
             return (
                 False,
-                "Static post must describe a single image visual brief — NEVER use Carousel slide markers like 'Slide 1' or 'شريحة 1'.",
+                "Static post must describe a single image visual brief. NEVER use Carousel slide markers like 'Slide 1' or 'شريحة 1'.",
             )
         if _SCENE_OR_TIME_MARKERS_RE.search(body):
             return (
                 False,
-                "Static post must describe a single image visual brief — NEVER use video scene markers or timestamps.",
+                "Static post must describe a single image visual brief. NEVER use video scene markers or timestamps.",
             )
     elif fmt == "reel":
         if _SLIDE_MARKERS_RE.search(body):
             return (
                 False,
-                "Reel post must be a scene-by-scene video script — NEVER use Carousel slide markers.",
+                "Reel post must be a scene-by-scene video script. NEVER use Carousel slide markers.",
             )
     elif fmt == "carousel":
         if _SCENE_OR_TIME_MARKERS_RE.search(body) and not _SLIDE_MARKERS_RE.search(body):
             return (
                 False,
-                "Carousel post must be a slide-by-slide outline — NEVER use video scene timestamps.",
+                "Carousel post must be a slide-by-slide outline. NEVER use video scene timestamps.",
             )
 
     return True, None
@@ -596,7 +596,7 @@ class ContentDirectorService:
                     ),
                     "static": (
                         "الفكرة البصرية: بوست ترحيبي نظيف يعرض وعد العلامة التجارية في 3 نقاط قصيرة بخلفية هادئة وتباين واضح.\n"
-                        "العنوان على التصميم: «البداية الحقيقية تبدأ من هنا — ما الذي ينتظرك معنا؟»\n"
+                        "العنوان على التصميم: «البداية الحقيقية تبدأ من هنا: ما الذي ينتظرك معنا؟»\n"
                         "ملاحظة الإخراج: استخدم ألوان الهوية الرئيسية مع مساحات بيضاء مريحة للقراءة على الموبايل."
                     ),
                     "caption": f"سعداء جداً بانطلاق المحتوى العملي على الصفحة! هدفنا في مجال {niche_ar} أن نقدم لك خطوات واضحة ومفيدة بدون تعقيد.",
@@ -612,9 +612,9 @@ class ContentDirectorService:
                     ),
                     "carousel": (
                         "الشريحة 1 (الغلاف): 3 خطوات عملية تبدأ بها اليوم.\n"
-                        "الشريحة 2: الخطوة الأولى — الأساس الذي يغفله الكثيرون.\n"
-                        "الشريحة 3: الخطوة الثانية — كيف توفر وقتك وجهدك.\n"
-                        "الشريحة 4: الخطوة الثالثة — اللمسة التي ترفع الجودة.\n"
+                        "الشريحة 2 (الخطوة الأولى): الأساس الذي يغفله الكثيرون.\n"
+                        "الشريحة 3 (الخطوة الثانية): كيف توفر وقتك وجهدك.\n"
+                        "الشريحة 4 (الخطوة الثالثة): اللمسة التي ترفع الجودة.\n"
                         "الشريحة 5: مثال تطبيقي مختصر يوضح الفارق.\n"
                         "الشريحة 6 (الختام): احفظ المنشور وابدأ بالتنفيذ اليوم."
                     ),
@@ -636,9 +636,9 @@ class ContentDirectorService:
                     ),
                     "carousel": (
                         "الشريحة 1 (الغلاف): نظرة داخل كواليس عملنا اليومي.\n"
-                        "الشريحة 2: المرحلة الأولى — الفهم الدقيق لاحتياج العميل.\n"
-                        "الشريحة 3: المرحلة الثانية — اختيار الخامات أو الأدوات الأنسب.\n"
-                        "الشريحة 4: المرحلة الثالثة — اختبار الجودة قبل التسليم.\n"
+                        "الشريحة 2 (المرحلة الأولى): الفهم الدقيق لاحتياج العميل.\n"
+                        "الشريحة 3 (المرحلة الثانية): اختيار الخامات أو الأدوات الأنسب.\n"
+                        "الشريحة 4 (المرحلة الثالثة): اختبار الجودة قبل التسليم.\n"
                         "الشريحة 5: لماذا تفرق هذه التفاصيل معك فعلياً؟\n"
                         "الشريحة 6 (الختام): اسألنا أي سؤال عن كواليس العمل في التعليقات."
                     ),
@@ -668,7 +668,7 @@ class ContentDirectorService:
                     ),
                     "static": (
                         "الفكرة البصرية: تصميم مقارنة من عمودين (الأسلوب الخاطئ بلون هادئ مقابل الأسلوب الصحيح بلون مميز).\n"
-                        "العنوان على التصميم: «توقف عن هذا الخطأ — وجرّب هذا البديل»\n"
+                        "العنوان على التصميم: «توقف عن هذا الخطأ، وجرّب هذا البديل»\n"
                         "ملاحظة الإخراج: استخدم علامتي (×) و(✓) بوضوح لتوصيل الفكرة في أقل من ثانيتين."
                     ),
                     "caption": f"الكثيرون يبذلون مجهوداً كبيراً في {niche_ar} لكنهم يقعون في هذا الخطأ البسيط. تعديل صغير في الطريقة يختصر عليك وقتاً طويلاً.",
@@ -684,9 +684,9 @@ class ContentDirectorService:
                     ),
                     "carousel": (
                         "الشريحة 1 (الغلاف): نريد أن نسمع منك مباشرة!\n"
-                        "الشريحة 2: التحدي الأول — ضيق الوقت وكثرة التفاصيل.\n"
-                        "الشريحة 3: التحدي الثاني — الحيرة في اختيار البداية الصحيحة.\n"
-                        "الشريحة 4: التحدي الثالث — الاستمرارية والحفاظ على النتائج.\n"
+                        "الشريحة 2 (التحدي الأول): ضيق الوقت وكثرة التفاصيل.\n"
+                        "الشريحة 3 (التحدي الثاني): الحيرة في اختيار البداية الصحيحة.\n"
+                        "الشريحة 4 (التحدي الثالث): الاستمرارية والحفاظ على النتائج.\n"
                         "الشريحة 5: أي واحد من هذه الثلاثة يصف وضعك اليوم؟\n"
                         "الشريحة 6 (الختام): اكتب الرقم في التعليقات وسنخصص له المحتوى القادم."
                     ),
@@ -708,9 +708,9 @@ class ContentDirectorService:
                     ),
                     "carousel": (
                         "الشريحة 1 (الغلاف): كيف نساعدك تحقق نتيجتك بأسهل طريقة؟\n"
-                        "الشريحة 2: الخطوة 1 — تواصل معنا وحدد احتياجك.\n"
-                        "الشريحة 3: الخطوة 2 — نجهّز لك الخطة أو الاختيار الأنسب.\n"
-                        "الشريحة 4: الخطوة 3 — التنفيذ والمتابعة حتى تمام الرضا.\n"
+                        "الشريحة 2 (الخطوة 1): تواصل معنا وحدد احتياجك.\n"
+                        "الشريحة 3 (الخطوة 2): نجهّز لك الخطة أو الاختيار الأنسب.\n"
+                        "الشريحة 4 (الخطوة 3): التنفيذ والمتابعة حتى تمام الرضا.\n"
                         "الشريحة 5: أسئلة سريعة يتكرر طرحها قبل البداية.\n"
                         "الشريحة 6 (الختام): أرسل لنا رسالة الآن وسنرد عليك فوراً."
                     ),
@@ -732,15 +732,15 @@ class ContentDirectorService:
                     ),
                     "carousel": (
                         "الشريحة 1 (الغلاف): قائمة المراجعة الأسبوعية الذهبية.\n"
-                        "الشريحة 2: النقطة 1 — حدد أولوية واحدة واضحة.\n"
-                        "الشريحة 3: النقطة 2 — جهّز أدواتك قبل البدء.\n"
-                        "الشريحة 4: النقطة 3 — راجع التفاصيل الصغيرة.\n"
-                        "الشريحة 5: النقطة 4 — قيّم نتيجتك في نهاية الأسبوع.\n"
+                        "الشريحة 2 (النقطة 1): حدد أولوية واحدة واضحة.\n"
+                        "الشريحة 3 (النقطة 2): جهّز أدواتك قبل البدء.\n"
+                        "الشريحة 4 (النقطة 3): راجع التفاصيل الصغيرة.\n"
+                        "الشريحة 5 (النقطة 4): قيّم نتيجتك في نهاية الأسبوع.\n"
                         "الشريحة 6 (الختام): احفظ القائمة وارجع لها كل بداية أسبوع."
                     ),
                     "static": (
                         "الفكرة البصرية: تصميم قائمة تحقق (Checklist) منظمة من 4 مربعات اختيار بتصميم نظيف يسهل حفظه كصورة.\n"
-                        "العنوان على التصميم: «قائمتك الأسبوعية السريعة — 4 نقاط لا تنسَها»\n"
+                        "العنوان على التصميم: «قائمتك الأسبوعية السريعة: 4 نقاط لا تنسَها»\n"
                         "ملاحظة الإخراج: استخدم أيقونات صح متناسقة وتباعداً مريحاً بين السطور."
                     ),
                     "caption": "الاستمرارية تصبح أسهل بكثير عندما تملك قائمة واضحة ترجع إليها كل أسبوع. احفظ هذا البوست ليكون دليلك العملي.",
@@ -751,7 +751,7 @@ class ContentDirectorService:
             cta = cta_list[angle_idx % len(cta_list)]
             hook = chosen["hook"]
             if instruction:
-                hook = f"{hook} — {instruction[:45]}"
+                hook = f"{hook}: {instruction[:45]}"
             return {
                 "objective": chosen["obj"],
                 "hook_3s": hook,
@@ -777,7 +777,7 @@ class ContentDirectorService:
                 "Share this with a friend and tell us which step helped you most.",
                 "What part of our process surprised you most? Let us know below.",
                 "Have you run into this mistake before? Drop your story in the comments.",
-                "Vote 1, 2, or 3 in the comments — we reply to everyone.",
+                "Vote 1, 2, or 3 in the comments. We reply to everyone.",
                 "Drop 'READY' in the comments if you want our starter checklist.",
                 "Send this checklist to a teammate and share your #1 focus this week.",
             ],
@@ -795,7 +795,7 @@ class ContentDirectorService:
             {
                 "obj": f"Introduce the brand's mission and set clear expectations in {niche_en}",
                 "hook": (
-                    f"Brand identity is live — now here is what we are building together in {niche_en}"
+                    f"Brand identity is live, and here is what we are building together in {niche_en}"
                     if is_launch
                     else f"New here? Here is what you will get from us every week in {niche_en}"
                 ),
@@ -806,7 +806,7 @@ class ContentDirectorService:
                     "Scene 4 (22-28s): Warm sign-off inviting viewers to follow and share what they want next."
                 ),
                 "carousel": (
-                    "Slide 1 (Cover): Welcome — here is where the real work begins.\n"
+                    "Slide 1 (Cover): Welcome! Here is where the real work begins.\n"
                     "Slide 2: Why we started this page and who it is built for.\n"
                     "Slide 3: The #1 frustration we are here to solve.\n"
                     "Slide 4: 3 promises you can expect from every post.\n"
@@ -815,10 +815,10 @@ class ContentDirectorService:
                 ),
                 "static": (
                     "Visual Concept: Clean editorial welcome card featuring 3 short brand promises on a crisp minimal backdrop.\n"
-                    "Main Headline on Image: 'Welcome In — Here Is What We Are Building Together'\n"
+                    "Main Headline on Image: 'Welcome In: Here Is What We Are Building Together'\n"
                     "Layout Note: Generous whitespace, bold brand accent on the headline, easy 2-second mobile scan."
                 ),
-                "caption": f"Excited to kick off our real weekly content in {niche_en}! No fluff — just clear, practical value designed to help you get real results.",
+                "caption": f"Excited to kick off our real weekly content in {niche_en}! No fluff, just clear, practical value designed to help you get real results.",
             },
             {
                 "obj": f"Deliver an immediate quick win for {niche_en} followers",
@@ -831,9 +831,9 @@ class ContentDirectorService:
                 ),
                 "carousel": (
                     "Slide 1 (Cover): 3 quick wins you can apply before tonight.\n"
-                    "Slide 2: Step 1 — Fix the foundation most people skip.\n"
-                    "Slide 3: Step 2 — Cut wasted effort with a repeatable habit.\n"
-                    "Slide 4: Step 3 — Add the finishing detail that lifts quality.\n"
+                    "Slide 2 (Step 1): Fix the foundation most people skip.\n"
+                    "Slide 3 (Step 2): Cut wasted effort with a repeatable habit.\n"
+                    "Slide 4 (Step 3): Add the finishing detail that lifts quality.\n"
                     "Slide 5: Quick real-world example tying all 3 together.\n"
                     "Slide 6 (CTA): Bookmark this guide for your next session."
                 ),
@@ -855,9 +855,9 @@ class ContentDirectorService:
                 ),
                 "carousel": (
                     "Slide 1 (Cover): Inside our real day-to-day workflow.\n"
-                    "Slide 2: Stage 1 — Listening closely before building.\n"
-                    "Slide 3: Stage 2 — Picking the right tools and materials.\n"
-                    "Slide 4: Stage 3 — Our non-negotiable quality review.\n"
+                    "Slide 2 (Stage 1): Listening closely before building.\n"
+                    "Slide 3 (Stage 2): Picking the right tools and materials.\n"
+                    "Slide 4 (Stage 3): Our non-negotiable quality review.\n"
                     "Slide 5: Why these small details make a big difference.\n"
                     "Slide 6 (CTA): Ask us anything about our process in the comments."
                 ),
@@ -887,7 +887,7 @@ class ContentDirectorService:
                 ),
                 "static": (
                     "Visual Concept: Two-column comparison graphic ('Instead of This' on muted slate vs. 'Do This' in brand accent).\n"
-                    "Main Headline on Image: 'Stop Doing This — Try This Simple Shift'\n"
+                    "Main Headline on Image: 'Stop Doing This, Try This Simple Shift'\n"
                     "Layout Note: Crisp X and Check icons so the takeaway lands in under 2 seconds."
                 ),
                 "caption": f"Most people work hard in {niche_en} while unknowingly repeating this one avoidable mistake. Making this small adjustment changes everything.",
@@ -903,9 +903,9 @@ class ContentDirectorService:
                 ),
                 "carousel": (
                     "Slide 1 (Cover): We want to build next week's content around YOU.\n"
-                    "Slide 2: Option 1 — Saving time and staying consistent.\n"
-                    "Slide 3: Option 2 — Knowing exactly where to start.\n"
-                    "Slide 4: Option 3 — Turning effort into real results.\n"
+                    "Slide 2 (Option 1): Saving time and staying consistent.\n"
+                    "Slide 3 (Option 2): Knowing exactly where to start.\n"
+                    "Slide 4 (Option 3): Turning effort into real results.\n"
                     "Slide 5: Which one describes your week right now?\n"
                     "Slide 6 (CTA): Comment 1, 2, or 3 and we will cover it next."
                 ),
@@ -927,9 +927,9 @@ class ContentDirectorService:
                 ),
                 "carousel": (
                     "Slide 1 (Cover): How working with us works in 3 simple steps.\n"
-                    "Slide 2: Step 1 — Tell us your goal in a quick message.\n"
-                    "Slide 3: Step 2 — Get a tailored plan or recommendation.\n"
-                    "Slide 4: Step 3 — Smooth execution with clear support.\n"
+                    "Slide 2 (Step 1): Tell us your goal in a quick message.\n"
+                    "Slide 3 (Step 2): Get a tailored plan or recommendation.\n"
+                    "Slide 4 (Step 3): Smooth execution with clear support.\n"
                     "Slide 5: Quick answers to the top questions people ask.\n"
                     "Slide 6 (CTA): Send us a DM anytime to get started."
                 ),
@@ -951,10 +951,10 @@ class ContentDirectorService:
                 ),
                 "carousel": (
                     "Slide 1 (Cover): Your 4-point weekly checklist.\n"
-                    "Slide 2: Check 1 — Pick one clear priority.\n"
-                    "Slide 3: Check 2 — Prep your essentials ahead of time.\n"
-                    "Slide 4: Check 3 — Double-check the small details.\n"
-                    "Slide 5: Check 4 — Review what worked at week's end.\n"
+                    "Slide 2 (Check 1): Pick one clear priority.\n"
+                    "Slide 3 (Check 2): Prep your essentials ahead of time.\n"
+                    "Slide 4 (Check 3): Double-check the small details.\n"
+                    "Slide 5 (Check 4): Review what worked at week's end.\n"
                     "Slide 6 (CTA): Save this checklist for every Monday morning."
                 ),
                 "static": (
@@ -988,7 +988,7 @@ class ContentDirectorService:
         if req.language == "ar":
             lang_instruction = (
                 "Write ALL creative fields (objective, hook_3s, visual_body, cta, caption, hashtags) in crisp, natural, modern Arabic "
-                "used by real Arab social media creators and brands. Do NOT mix English labels like 'Slide 1 (Cover)' or 'Scene 1' into Arabic posts — "
+                "used by real Arab social media creators and brands. Do NOT mix English labels like 'Slide 1 (Cover)' or 'Scene 1' into Arabic posts; "
                 "use pure Arabic headers ('الشريحة 1 (الغلاف):' for carousel, 'المشهد 1 (0-3 ثوانٍ):' for reel, and 'الفكرة البصرية: / العنوان على التصميم: / ملاحظة الإخراج:' for static)."
             )
         else:
@@ -1050,7 +1050,7 @@ class ContentDirectorService:
             "user_strategic_note": (
                 req.brand_brief.strip()
                 if req.brand_brief and req.brand_brief.strip()
-                else "No extra note provided — craft a balanced, high-value weekly arc for this niche and goal."
+                else "No extra note provided. Craft a balanced, high-value weekly arc for this niche and goal."
             ),
             "scheduled_slots": slots_brief,
             "required_json_schema": {

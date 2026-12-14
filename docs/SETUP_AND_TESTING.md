@@ -10,7 +10,7 @@ This guide walks through installing, configuring, running, and verifying **AdVis
 |:---|:---|:---|
 | **Python** | `3.11+` | Tested on Python `3.11`–`3.13` (`pyproject.toml`) |
 | **Node.js & npm** | `Node 18+` / `npm 9+` | Required for Vite 6 + React 18 frontend |
-| **Groq API Key** *(Optional)* | — | Enables live LLM generation in Step 2 (Content Ideas). Without a key (`LLM_ENABLED=false`), AdVisor runs in 100% offline deterministic fallback mode. |
+| **Groq API Key** *(Optional)* | N/A | Enables live LLM generation in Step 2 (Content Ideas). Without a key (`LLM_ENABLED=false`), AdVisor runs in 100% offline deterministic fallback mode. |
 | **Docker & Docker Compose** *(Optional)* | `24+` | For single-command containerized startup (`docker compose up`) |
 
 ---
@@ -80,7 +80,7 @@ cd ..
 
 The trained LightGBM artifact bundle (`ml_engine/artifacts/v20261101_220213_3ff3cb/`) is tracked in the repository, so you can start the servers immediately without retraining.
 
-### Terminal 1 — Start FastAPI Backend (`http://localhost:8000`)
+### Terminal 1: Start FastAPI Backend (`http://localhost:8000`)
 
 ```bash
 python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
@@ -91,7 +91,7 @@ Verify readiness:
 - LLM probe: `http://localhost:8000/api/v1/llm/status`
 - Interactive Swagger UI: `http://localhost:8000/api/v1/docs`
 
-### Terminal 2 — Start React/Vite Frontend (`http://localhost:5173`)
+### Terminal 2: Start React/Vite Frontend (`http://localhost:5173`)
 
 ```bash
 cd frontend
@@ -100,7 +100,7 @@ npm run dev
 
 Open **`http://localhost:5173`** in your browser.
 
-### Optional — Docker Compose Full Stack
+### Optional: Docker Compose Full Stack
 
 ```bash
 docker compose up --build

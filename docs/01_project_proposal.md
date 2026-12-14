@@ -1,4 +1,4 @@
-# Project Proposal: AdVisor — Smart Social Media Strategy Assistant
+# Project Proposal: AdVisor (Smart Social Media Strategy Assistant)
 
 ---
 

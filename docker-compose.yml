@@ -1,7 +1,7 @@
 version: '3.8'
 
 # ==============================================================================
-# AdVisor — Multi-Container Docker Compose Specification
+# AdVisor: Multi-Container Docker Compose Specification
 # Orchestrates FastAPI ML Backend (port 8000) and Nginx Frontend SPA (port 3000)
 # ==============================================================================
 

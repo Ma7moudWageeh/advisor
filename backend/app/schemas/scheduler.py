@@ -1,4 +1,4 @@
-"""AdVisor Backend — Scheduler Request & Response Schemas.
+"""AdVisor Backend: Scheduler Request & Response Schemas.
 
 Encodes the API contract and invariants for POST /api/v1/scheduler/plan.
 Reference: docs/04_system_architecture_and_specs.md §3.3.

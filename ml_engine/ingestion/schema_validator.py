@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Schema Validator & Ingestion Orchestrator.
+"""AdVisor ML Engine: Schema Validator & Ingestion Orchestrator.
 
 Enforces unified_schema.yaml across all tiers:
 1. Rejects unknown or prohibited synthetic sources (P2).

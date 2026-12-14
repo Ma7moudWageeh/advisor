@@ -1,4 +1,4 @@
-# AdVisor — Project Execution & Phase Tracking (TRACKING.md)
+# AdVisor: Project Execution & Phase Tracking (TRACKING.md)
 
 > **Document Role:** Live record of phase progress, verification exit gates, and architectural compliance.  
 > **Source of Truth:** `docs/04_system_architecture_and_specs.md` §5  
@@ -8,7 +8,7 @@
 
 ## 1. Executive Status Dashboard
 
-- **Current Active Phase:** Phase 13 (Integration, Hardening & Demo) — Completed ✅
+- **Current Active Phase:** Phase 13 (Integration, Hardening & Demo): Completed ✅
 - **Overall Completion:** 100% (14 / 14 Phases Complete)
 - **Directives & Rules Status:** 🔒 **Locked & Active** (`.cursorrules`, `AGENTS.md`)
 - **Environment Status:** All Phases 0 through 13 Verified & Green (Exit Gates Passed)
@@ -33,7 +33,7 @@
 | **11** | **Frontend Step 1 (Strategy UI)** | `StrategyForm`, 7x24 `TimingHeatmap`, `TopWindowsList`, `FormatSplitDonut`, `ImportanceBars`, `HookRulesPanel` | Live rendering from `/strategy/recommend`; Neon Coral restricted strictly to CTA, hook badges, and peak cell; floor marker visible. | ✅ Complete | 2026-11-02 13:14 |
 | **12** | **Frontend Streamlining & Automation Queue Exporter (ADR-01)** | Feature-flagged shell (`ENABLE_V2_STUDIO_UI=false`), `AutomationQueuePanel`, headless API indicator, queue JSON exporter | Feature flags toggle navigation smoothly; queue payload exports valid `strategy_id`, ranked slots, format quotas; headless backend APIs remain 100% active; 60-30-10 governance passes. | ✅ Complete | 2026-11-02 17:15 |
 | **13** | **Integration, Hardening & Demo** | `docker-compose.yml`, demo seeds (`demo_requests.json`), E2E test suite, final README | Full stack boots via `docker compose up`; automated demo script completes across all 4 niches and 3 goals; model card visible in UI. | ✅ Complete | 2026-11-02 18:00 |
-| **14** | **Post-MVP Residual Learning** | Offline residual learner scaffold | Matured post threshold reached ($\ge N$ posts per account) before training account-level corrections. | ⚪ Post-MVP | — |
+| **14** | **Post-MVP Residual Learning** | Offline residual learner scaffold | Matured post threshold reached ($\ge N$ posts per account) before training account-level corrections. | ⚪ Post-MVP | N/A |
 
 ---
 
@@ -53,7 +53,7 @@
   - Brand 60-30-10 palette and typography rules locked.
 - **Next Step:** Phase 0 Scaffolding completed.
 
-### Milestone: Phase 0 — Scaffolding & Tooling
+### Milestone: Phase 0: Scaffolding & Tooling
 - **Date:** 2026-11-01 22:42
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -73,7 +73,7 @@
   ```
 - **Next Step:** Advance to Phase 1: Ingestion & Unified Schema (`Tier A/B/C loaders`, `schema_validator.py`, `niche_assigner.py`, `manifest.json`).
 
-### Milestone: Phase 1 — Ingestion & Unified Schema
+### Milestone: Phase 1: Ingestion & Unified Schema
 - **Date:** 2026-11-01 23:24
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -98,7 +98,7 @@
   ```
 - **Next Step:** Advance to Phase 2: Preprocessing & 18 Features (`timezone_utils.py`, `hook_extractor.py`, `feature_builder.py`, `target_builder.py`, `group_normalizer.py`).
 
-### Milestone: Phase 2 — Preprocessing & 18 Features
+### Milestone: Phase 2: Preprocessing & 18 Features
 - **Date:** 2026-11-01 23:43
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -118,7 +118,7 @@
   ```
 - **Next Step:** Advance to Phase 3: Calibration (`common_features.py`, `hurdle_saves.py`, `ols_reach.py`, `calibration_eval.py`, `apply_calibration.py`).
 
-### Milestone: Phase 3 — Calibration (Tier A Calibration & Tier C Imputation)
+### Milestone: Phase 3: Calibration (Tier A Calibration & Tier C Imputation)
 - **Date:** 2026-11-01 23:53
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -140,7 +140,7 @@
   ```
 - **Next Step:** Advance to Phase 4: Encoding & Training (`target_encoder.py`, `cv_splits.py`, `sample_weights.py`, `train_objective.py`, `train_all.py`, `tuning.py`, `evaluate.py`).
 
-### Milestone: Phase 4 — Encoding & Training (3 Independent Ensembles)
+### Milestone: Phase 4: Encoding & Training (3 Independent Ensembles)
 - **Date:** 2026-11-02 00:03
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -168,7 +168,7 @@
   ```
 - **Next Step:** Advance to Phase 5: Inference & Explainability (`candidate_grid.py`, `window_ranker.py`, `format_mix.py`, `hook_rules.py`, `predictor.py`, `shap_attribution.py`, `golden_expected.json`).
 
-### Milestone: Phase 5 — Inference & Explainability (504 Grid, Format Mix, TreeSHAP & Predictor Facade)
+### Milestone: Phase 5: Inference & Explainability (504 Grid, Format Mix, TreeSHAP & Predictor Facade)
 - **Date:** 2026-11-02 00:21
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -192,7 +192,7 @@
   ```
 - **Next Step:** Advance to Phase 6: Backend Core & Strategy API (`fastapi`, database models, alembic migrations, `/strategy/recommend`, full 504 grid persistence).
 
-### Milestone: Phase 6 — Backend Core & Strategy API (FastAPI, Persistence & OpenAPI Contract)
+### Milestone: Phase 6: Backend Core & Strategy API (FastAPI, Persistence & OpenAPI Contract)
 - **Date:** 2026-11-02 00:36
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -221,7 +221,7 @@
   ```
 - **Next Step:** Advance to Phase 7: Blueprint Service & numeric_guard (`backend/app/services/blueprint_service.py`, `llm/client.py`, `llm/validators.py`, `fallback_templates.py`, `/blueprint/generate`).
 
-### Milestone: Phase 7 — Blueprint Service & numeric_guard (Structured LLM, Guards & Fallbacks)
+### Milestone: Phase 7: Blueprint Service & numeric_guard (Structured LLM, Guards & Fallbacks)
 - **Date:** 2026-11-02 01:15
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -244,7 +244,7 @@
   ```
 - **Next Step:** Advance to Phase 8: Scheduler Service (`backend/app/services/scheduler_service.py`, largest-remainder format allocation, min-gap enforcement, format rotation, ICS export, `/scheduler/plan`).
 
-### Milestone: Phase 8 — Scheduler Service & Calendar Export (Deterministic Allocation & RFC-5545)
+### Milestone: Phase 8: Scheduler Service & Calendar Export (Deterministic Allocation & RFC-5545)
 - **Date:** 2026-11-02 01:33
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -264,7 +264,7 @@
   ```
 - **Next Step:** Advance to Phase 9: Feedback Logging & Residuals (`backend/app/services/feedback_service.py`, `/feedback/log-actuals`, residual calculation, idempotency handler, residual persistence tables).
 
-### Milestone: Phase 9 — Feedback Logging & Residuals (Closed-Loop Logging & Idempotency)
+### Milestone: Phase 9: Feedback Logging & Residuals (Closed-Loop Logging & Idempotency)
 - **Date:** 2026-11-02 01:52
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -283,7 +283,7 @@
   ```
 - **Next Step:** Advance to Phase 10: Frontend Foundation & Tokens (`theme/tokens.ts`, `tailwind.preset.ts`, font loaders, RTL support, typed API client, `AppShell`, brand components).
 
-### Milestone: Phase 10 — Frontend Foundation & Tokens (60-30-10 System, RTL & WCAG Audit)
+### Milestone: Phase 10: Frontend Foundation & Tokens (60-30-10 System, RTL & WCAG Audit)
 - **Date:** 2026-11-02 02:04
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -314,9 +314,9 @@
   npm test
   # Result: Phase 10 Exit Gate: PASSED (100% Green across 5 checkpoints and all contrast audits)
   ```
-- **Next Step:** Advance to Phase 11: Frontend Step 1 — Strategy UI (`StrategyForm`, 7x24 `TimingHeatmap`, `TopWindowsList`, `FormatSplitDonut`, `ImportanceBars`, `HookRulesPanel`, `ProvenanceNotice`).
+- **Next Step:** Advance to Phase 11 (Frontend Step 1: Strategy UI: `StrategyForm`, 7x24 `TimingHeatmap`, `TopWindowsList`, `FormatSplitDonut`, `ImportanceBars`, `HookRulesPanel`, `ProvenanceNotice`).
 
-### Milestone: Phase 11 — Frontend Step 1: Strategy UI (Heatmap, Split, TreeSHAP & Hooks)
+### Milestone: Phase 11: Frontend Step 1 (Strategy UI: Heatmap, Split, TreeSHAP & Hooks)
 - **Date:** 2026-11-02 13:14
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Artifacts Established:**
@@ -346,7 +346,7 @@
   ```
 - **Next Step:** Advance to Phase 12: Frontend Streamlining & Automation Queue Exporter (`lib/featureFlags.ts`, `AutomationQueuePanel.tsx`, headless API indicators, `phase12_modular_queue.test.tsx`).
 
-### Milestone: Phase 12 — Frontend Streamlining & Automation Queue Exporter (ADR-01)
+### Milestone: Phase 12: Frontend Streamlining & Automation Queue Exporter (ADR-01)
 - **Date:** 2026-11-02 17:15
 - **Status:** ✅ Completed (Exit Gate Passed 100% Green)
 - **Architectural Decision (ADR-01):** Non-destructive modular release scoping. Active UI focuses strictly on the ML Strategy Intelligence Dashboard + Automation Queue Exporter for external scheduling integration. Interactive Studio & Calendar UIs deferred to v1.1 via feature flags (`ENABLE_V2_STUDIO_UI=false`, `ENABLE_V2_SCHEDULER_UI=false`), while backend headless APIs (`/blueprint/generate`, `/scheduler/plan`, `/feedback/log-actuals`) remain 100% active, typed, and tested.
@@ -374,9 +374,9 @@
   ```
 - **Next Step:** Advance to Phase 13: Integration, Hardening & Demo (`docker-compose.yml`, demo seeds `demo_requests.json`, end-to-end integration test suite, final README).
 
-### Milestone: Phase 13 — Integration, Hardening & Live Demo
+### Milestone: Phase 13: Integration, Hardening & Live Demo
 - **Date:** 2026-11-02 18:00
-- **Status:** ✅ Completed (Exit Gate Passed 100% Green — Full MVP Complete)
+- **Status:** ✅ Completed (Exit Gate Passed 100% Green, Full MVP Complete)
 - **Scope & Objectives:** Multi-container Docker setup, automated demo catalog across all niches and goals, full lifecycle end-to-end test suite, production README, and regression validation.
 - **Artifacts Established:**
   - `Dockerfile.backend` (Lean Python 3.11-slim container with OpenMP `libgomp1` support, pre-cached wheel dependencies, and FastAPI Uvicorn runner).

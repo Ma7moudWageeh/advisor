@@ -1,4 +1,4 @@
-"""AdVisor Backend — Database Engine and Session Management.
+"""AdVisor Backend: Database Engine and Session Management.
 
 Reference: docs/04_system_architecture_and_specs.md §3.5.
 """

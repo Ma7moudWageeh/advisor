@@ -1,4 +1,4 @@
-"""AdVisor Backend — Deterministic Scheduler Service.
+"""AdVisor Backend: Deterministic Scheduler Service.
 
 Implements:
 1. Largest-remainder format quota allocation (Hamilton's method).

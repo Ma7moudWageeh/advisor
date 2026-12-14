@@ -1,4 +1,4 @@
-"""AdVisor Backend — Blueprint Request & Response Schemas.
+"""AdVisor Backend: Blueprint Request & Response Schemas.
 
 Encodes the API contract and invariants for POST /api/v1/blueprint/generate.
 Reference: docs/04_system_architecture_and_specs.md §3.2.

@@ -1,4 +1,4 @@
-"""AdVisor Backend — Core Configuration & Environment Settings.
+"""AdVisor Backend: Core Configuration & Environment Settings.
 
 Enforces:
 - Typed settings using pydantic-settings.

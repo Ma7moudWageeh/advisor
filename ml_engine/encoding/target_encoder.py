@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Smoothed Out-of-Fold Target Encoder.
+"""AdVisor ML Engine: Smoothed Out-of-Fold Target Encoder.
 
 Calculates smoothed target encoding for business_niche:
     TE(c) = (n_c * mean_y_c + m * global_mean_y) / (n_c + m), with m in [10, 20].

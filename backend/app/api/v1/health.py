@@ -1,4 +1,4 @@
-"""AdVisor Backend — Health & Model Telemetry Endpoints.
+"""AdVisor Backend: Health & Model Telemetry Endpoints.
 
 Reference: docs/04_system_architecture_and_specs.md §1 (health.py), §3.1.
 """

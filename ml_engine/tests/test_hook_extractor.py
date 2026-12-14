@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Phase 2 Hook Extractor & FeatureBuilder Tests.
+"""AdVisor ML Engine: Phase 2 Hook Extractor & FeatureBuilder Tests.
 
 Exit Gate Verification:
 1. English and Arabic hook parsing with sentence delimiters (., !, ?, ؟).

@@ -1,4 +1,4 @@
-"""AdVisor Backend — English Blueprint Prompt Templates.
+"""AdVisor Backend: English Blueprint Prompt Templates.
 
 Reference: docs/04_system_architecture_and_specs.md §3.2.
 Enforces P1 (Code calculates, AI explains) and prompt injection safety.

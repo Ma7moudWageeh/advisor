@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Unified Deterministic Predictor Facade.
+"""AdVisor ML Engine: Unified Deterministic Predictor Facade.
 
 Single point of entry for deterministic strategy recommendations and draft re-scoring.
 Enforces P1: Code calculates, AI explains.

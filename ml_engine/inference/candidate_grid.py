@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — 504 Candidate Grid Generator.
+"""AdVisor ML Engine: 504 Candidate Grid Generator.
 
 Constructs exactly 24 hours x 7 days x 3 formats = 504 candidate slots
 for a fixed (platform, business_niche, follower_count) request.

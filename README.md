@@ -15,7 +15,7 @@
 ## Overview & Problem Solved
 
 Small businesses, creators, and marketing teams typically struggle with two failure modes:
-1. **Guessing when and what format to post**—or relying on LLMs to invent "best posting times" with zero statistical grounding.
+1. **Guessing when and what format to post**, or relying on LLMs to invent "best posting times" with zero statistical grounding.
 2. **Disconnected creative workflows** where strategy charts sit separate from ready-to-publish scripts, captions, and weekly schedules.
 
 AdVisor solves both inside a calm **3-step consumer workflow**:
@@ -26,9 +26,9 @@ AdVisor solves both inside a calm **3-step consumer workflow**:
 
 ## Key Features
 
-- **Step 1 — Best Times (Deterministic Strategy Optimizer):** Select platform (`Instagram` / `TikTok`), business niche (`E-Commerce`, `B2B SaaS`, `Fitness`, `Creators`), campaign goal (`Reach & Discovery`, `Engagement & Saves`, `Audience Loyalty`), follower count, and local timezone to inspect Top 5 peak windows, an interactive 7×24 activity heatmap, recommended format mix donut, and TreeSHAP impact drivers.
-- **Step 2 — Content Ideas (AI Content Studio):** Fuse ML timing/format slots with a custom brand brief to generate 5–7 unique weekly posts via Groq (OpenAI-compatible API). Edit any field inline, regenerate individual posts with custom feedback without disturbing sibling posts, copy ready-to-post captions, and approve posts to the calendar.
-- **Step 3 — Visual Calendar & Multi-Platform Export:** Inspect your weekly plan in Grid or List view, filter by platform (`All`, `Instagram`, `TikTok`), reschedule days/hours or cross-post (`Both`), and export a structured multi-platform publishing queue (`advisor-weekly-schedule.json`) or RFC-5545 `.ics` calendar.
+- **Step 1: Best Times (Deterministic Strategy Optimizer):** Select platform (`Instagram` / `TikTok`), business niche (`E-Commerce`, `B2B SaaS`, `Fitness`, `Creators`), campaign goal (`Reach & Discovery`, `Engagement & Saves`, `Audience Loyalty`), follower count, and local timezone to inspect Top 5 peak windows, an interactive 7×24 activity heatmap, recommended format mix donut, and TreeSHAP impact drivers.
+- **Step 2: Content Ideas (AI Content Studio):** Fuse ML timing/format slots with a custom brand brief to generate 5–7 unique weekly posts via Groq (OpenAI-compatible API). Edit any field inline, regenerate individual posts with custom feedback without disturbing sibling posts, copy ready-to-post captions, and approve posts to the calendar.
+- **Step 3: Visual Calendar & Multi-Platform Export:** Inspect your weekly plan in Grid or List view, filter by platform (`All`, `Instagram`, `TikTok`), reschedule days/hours or cross-post (`Both`), and export a structured multi-platform publishing queue (`advisor-weekly-schedule.json`) or RFC-5545 `.ics` calendar.
 - **Full Bilingual English + Arabic (RTL) UX:** One-click language switching with automatic `dir="rtl"` / `dir="ltr"` flipping, logical CSS spacing, localized 12-hour times, and native Arabic (`Cairo`) + English (`Plus Jakarta Sans` / `Inter`) typography.
 - **Zero-Leakage Real-Data ML Pipeline:** 3-tier real-data fusion (Instagram Insights calibration anchor + TikTok corpus + calibrated public Instagram metadata), frozen 18 pre-publication features, `AccountGroupKFold` validation, and closed-loop residual logging (`91` passing Python tests + `3/3` passing frontend exit-gate suites).
 
@@ -92,7 +92,7 @@ advisor/
 
 ## Quick Start
 
-Run AdVisor locally in under 2 minutes (active LightGBM artifacts are bundled—no retraining needed to start):
+Run AdVisor locally in under 2 minutes (active LightGBM artifacts are bundled, so no retraining is needed to start):
 
 ```bash
 # 1. Install Python dependencies (ml_engine + backend)
@@ -135,4 +135,4 @@ Additional original design artifacts remain preserved in `docs/` (`01_project_pr
 
 ## Demo Video
 
-> **[Watch the AdVisor End-to-End Walkthrough Demo](#)** *(Placeholder — replace `#` with the final YouTube / Loom / Drive demo link once uploaded)*
+> **[Watch the AdVisor End-to-End Walkthrough Demo](#)** *(Placeholder: replace `#` with the final YouTube / Loom / Drive demo link once uploaded)*

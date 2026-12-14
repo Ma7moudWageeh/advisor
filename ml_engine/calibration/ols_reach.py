@@ -1,4 +1,4 @@
-"""AdVisor ML Engine — Ridge Reach Calibration Model.
+"""AdVisor ML Engine: Ridge Reach Calibration Model.
 
 Estimates unobserved reach for Tier C Instagram posts using Ridge-regularized OLS
 on log-scale engagement with Duan smearing correction.

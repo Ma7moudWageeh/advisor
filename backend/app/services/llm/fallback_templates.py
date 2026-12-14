@@ -1,4 +1,4 @@
-"""AdVisor Backend — Deterministic Fallback Blueprint Templates.
+"""AdVisor Backend: Deterministic Fallback Blueprint Templates.
 
 Generates rule-based, high-converting blueprints when LLM generation fails or exhausts retries.
 Guarantees 100% compliance with numeric_guard, pacing constraints, and CTA contracts.

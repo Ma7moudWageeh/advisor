@@ -1,4 +1,4 @@
-"""AdVisor Backend — Strategy Persistence Repository.
+"""AdVisor Backend: Strategy Persistence Repository.
 
 Implements database transactions for persisting full 504-candidate grids and strategy recommendations.
 Enforces P6: Closed-loop logging of predictions.

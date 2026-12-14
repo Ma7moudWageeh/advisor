@@ -6,7 +6,7 @@ AdVisor enforces **Principle P2 (Real Data Only)** and **Principle P5 (Explicit 
 
 ## 1. Multi-Source Real Data Fusion (3-Tier Architecture)
 
-To solve the industry-wide problem that Instagram does not publicly expose private post `saves` or `reach` counts—while TikTok publicly exposes `collect_count` (saves) and `play_count` (views/reach proxy)—AdVisor fuses three distinct real-data tiers into a single canonical schema defined in [`data/schemas/unified_schema.yaml`](../data/schemas/unified_schema.yaml):
+To solve the industry-wide problem that Instagram does not publicly expose private post `saves` or `reach` counts (while TikTok publicly exposes `collect_count` for saves and `play_count` as a views/reach proxy), AdVisor fuses three distinct real-data tiers into a single canonical schema defined in [`data/schemas/unified_schema.yaml`](../data/schemas/unified_schema.yaml):
 
 | Tier | Dataset / Corpus | Platform | Source Attribution & Location | Provenance Tag | Sample Weight | Active Rows (Bundle) | Key Native Columns | Role in Pipeline |
 |:---:|:---|:---:|:---|:---:|:---:|:---:|:---|:---|
@@ -51,20 +51,20 @@ Verified directly from [`data/processed/manifest.json`](../data/processed/manife
 
 The end-to-end data pipeline runs deterministically in four stages:
 
-### Stage 1 — Ingestion, Lexicon Niche Labeling & Schema Validation
+### Stage 1: Ingestion, Lexicon Niche Labeling & Schema Validation
 - **Source:** [`ml_engine/ingestion/schema_validator.py`](../ml_engine/ingestion/schema_validator.py), [`niche_assigner.py`](../ml_engine/ingestion/niche_assigner.py)
 - Loads Tier A, Tier B, and Tier C into the 21-column canonical contract in `data/schemas/unified_schema.yaml`.
 - **Niche Labeling:** Unlabeled Tier B/C posts are scored against the bilingual EN/AR keyword and hashtag lexicon in [`data/seeds/niche_keywords.yaml`](../data/seeds/niche_keywords.yaml) (hashtags receive `2.0x` weight). Posts below `confidence_threshold = 0.35` are dropped rather than guessed.
 - **Deduplication & UTC Enforcement:** Deduplicates strictly on `post_id` (keeping first occurrence), enforces timezone-aware UTC `post_timestamp`, validates all canonical enums (`platform`, `business_niche`, `format_type`, `data_source`, `saves_source`, `reach_source`), and enforces P5 sample-weight invariants (`1.0` observed, `0.5` calibrated).
 - **Outputs:** `data/processed/unified_posts.parquet` and `data/processed/manifest.json`.
 
-### Stage 2 — Pre-Publication Feature Extraction
+### Stage 2: Pre-Publication Feature Extraction
 - **Source:** [`ml_engine/preprocessing/timezone_utils.py`](../ml_engine/preprocessing/timezone_utils.py), [`hook_extractor.py`](../ml_engine/preprocessing/hook_extractor.py), [`feature_builder.py`](../ml_engine/preprocessing/feature_builder.py)
 - Shifts UTC timestamps to local audience timezone (default `Africa/Cairo`) and computes cyclical sin/cos coordinates for 24-hour clock and 7-day week.
 - Extracts the bilingual (English + Arabic RTL) 3-second hook (first line/sentence, capped at `125` characters) and 8 caption/hashtag metrics.
 - Enforces **Principle P3 (Zero Data Leakage)**: post-publication signals (`likes`, `comments`, `shares`, `saves`, `reach`, `impressions`, `views`) are strictly blocked from predictor matrix $\mathbf{X}$.
 
-### Stage 3 — Tier A Calibration & Tier C Imputation
+### Stage 3: Tier A Calibration & Tier C Imputation
 - **Source:** [`ml_engine/calibration/apply_calibration.py`](../ml_engine/calibration/apply_calibration.py), [`hurdle_saves.py`](../ml_engine/calibration/hurdle_saves.py), [`ols_reach.py`](../ml_engine/calibration/ols_reach.py)
 - Fits two calibration models **strictly on Tier A** (`n = 119` observed Instagram Insights posts) using 10 shared calibration features (`log_likes`, `log_comments`, `hashtag_count`, `log_caption_words`, `is_reel`, `is_carousel`, `is_static_image`, `sin_hour`, `cos_hour`, `log_followers`):
   1. **`HurdleSavesModel`** (two-part Logistic + Ridge OLS on $\ln(1 + y)$ with Duan smearing; falls back to log-linear Ridge OLS when zero-rate `< 2%`, which triggers on Tier A): `calibration_sigma_saves = 0.3612`, `smearing_factor_saves = 1.0643`.
@@ -72,7 +72,7 @@ The end-to-end data pipeline runs deterministically in four stages:
 - Imputes missing `saves` and `reach` on Tier C rows (`n = 36`), tagging them with `saves_source = "calibrated"`, `reach_source = "calibrated"`, and `sample_weight = 0.5`.
 - **Outputs:** `data/processed/calibrated_posts.parquet` and `data/processed/calibration_manifest.json`.
 
-### Stage 4 — Multi-Objective Targets & Within-Cohort Z-Score Normalization
+### Stage 4: Multi-Objective Targets & Within-Cohort Z-Score Normalization
 - **Source:** [`ml_engine/preprocessing/target_builder.py`](../ml_engine/preprocessing/target_builder.py), [`group_normalizer.py`](../ml_engine/preprocessing/group_normalizer.py)
 - Computes three deterministic continuous objective scores with Bayesian smoothing constants (`+1.0` and `+10.0`) to stabilize low-engagement posts and compress viral outliers:
   - **Reach & Discovery:** $S_{\text{reach}} = \ln\!\left(1 + \frac{\text{Reach}}{\text{Followers} + 1.0}\right)$

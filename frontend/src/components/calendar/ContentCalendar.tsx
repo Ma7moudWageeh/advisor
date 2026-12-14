@@ -125,7 +125,7 @@ export const ContentCalendar: React.FC<ContentCalendarProps> = ({
       const time = formatTimeSlot12(p.time_slot, locale);
       const plat = formatPlatformLabel(p.platform, locale);
       const fmt = formatMediaLabel(p.format, locale);
-      return `${day}, ${time} — ${plat} (${fmt})\n${p.hook_3s}\n${p.caption}\n${p.hashtags.join(" ")}`;
+      return `${day}, ${time} | ${plat} (${fmt})\n${p.hook_3s}\n${p.caption}\n${p.hashtags.join(" ")}`;
     });
     await navigator.clipboard.writeText(lines.join("\n\n---\n\n"));
     setCopiedState("summary");
