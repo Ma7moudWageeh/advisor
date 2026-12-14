@@ -56,7 +56,9 @@ frontend/.vite/
 *.log
 logs/
 tmp/
-screenshots/
+/screenshots/
+!docs/screenshots/
+!docs/screenshots/*.png
 playwright-report/
 test-results/
 

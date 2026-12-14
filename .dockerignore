@@ -2,6 +2,14 @@
 .git
 .gitignore
 
+# Environment Secrets (never copy into container images)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
 # Python
 __pycache__
 *.pyc
@@ -24,11 +32,14 @@ node_modules/
 frontend/dist/
 .npm
 
-# Database & Logs
+# Local Databases & Logs
 *.log
-advisor.db-journal
+*.db
+*.db-journal
 
-# Documentation & Scratch
+# Raw Datasets, Docs & Scratch
+data/raw/
+docs/
 brain/
 scratch/
 .system_generated/

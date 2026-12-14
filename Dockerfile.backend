@@ -1,6 +1,6 @@
 # ==============================================================================
 # AdVisor Backend: Production Dockerfile
-# Multi-stage / Lean Python 3.11-slim container with LightGBM OpenMP support
+# Lean Python 3.11-slim container with LightGBM OpenMP support
 # ==============================================================================
 
 FROM python:3.11-slim
@@ -20,17 +20,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
-COPY pyproject.toml README.md* ./
+# Install reproducible Python dependencies first for optimal Docker layer caching
+COPY requirements.txt ./
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir .
+    pip install --no-cache-dir -r requirements.txt
 
-# Copy application modules, configurations, and data artifacts
+# Copy application modules, configurations, and versioned ML/data artifacts
 COPY ml_engine/ /app/ml_engine/
 COPY backend/ /app/backend/
 COPY data/schemas/ /app/data/schemas/
 COPY data/seeds/ /app/data/seeds/
 COPY data/processed/ /app/data/processed/
+
+# Persistent directory for SQLite database storage
+RUN mkdir -p /app/storage
 
 # Expose standard API port
 EXPOSE 8000

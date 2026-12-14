@@ -45,7 +45,14 @@ export class AdVisorApiClient {
   private baseUrl: string;
 
   constructor(baseUrl?: string) {
-    this.baseUrl = baseUrl || (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) || "http://localhost:8000";
+    const envApiUrl =
+      typeof import.meta !== "undefined" ? import.meta.env?.VITE_API_URL : undefined;
+    this.baseUrl =
+      baseUrl !== undefined
+        ? baseUrl
+        : envApiUrl !== undefined
+        ? envApiUrl
+        : "http://localhost:8000";
   }
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
