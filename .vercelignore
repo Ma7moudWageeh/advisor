@@ -1,0 +1,14 @@
+# Exclude frontend, docs, raw data, tests, and local caches from Backend Vercel deployments
+frontend/
+docs/
+data/raw/
+ml_engine/tests/
+backend/tests/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-journal
+.env
+backend/.env
