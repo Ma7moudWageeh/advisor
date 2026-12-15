@@ -38,17 +38,17 @@ No single direct competitor currently unifies multi-platform ML timing/format pr
 
 ## 3. Business and Sustainability Model
 
-AdVisor is designed around a **Freemium Tiered Subscription** model paired with a **Decoupled AI Cost Architecture** to protect long-term unit economics.
+AdVisor is designed around a **Freemium Tiered Subscription** model (serving both **B2C** and **B2B** segments) paired with a **Decoupled AI Cost Architecture** to protect long-term unit economics. For the full visual overview, see the official English Business Model Canvas: [`docs/AdVisor_BMC.pdf`](AdVisor_BMC.pdf) ([PNG Preview](AdVisor_BMC.png)).
 
-### Subscription Structure
+### Subscription Structure & B2C vs. B2B Data Policy
 *(Final pricing tiers will be calibrated after open-beta usage validation.)*
-1. **Free Starter Tier (Acquisition Funnel):** Allows new creators and freelancers to test the workflow, explore timing insights, and experience the speed boost firsthand with zero friction before upgrading.
-2. **Individual Tier (Solo Creators & Freelancers):** Paid recurring subscription unlocking full weekly content planning, higher scheduling capacity, and multi-platform workflow support for solo operators.
-3. **Agency Tier (Content Teams):** Dedicated team subscription designed for agencies managing multiple client brands, collaborative workspaces, and higher operational throughput.
+1. **Free Starter Tier (B2C Acquisition Funnel):** Fast self-service onboarding allowing new freelancers and solo creators to test the workflow, explore timing insights, and experience the speed boost firsthand with zero friction before upgrading.
+2. **Flexible B2C Plans (Solo Creators & Freelancers):** Standalone subscriptions on short cycles (monthly or every 2 months) unlocking full weekly content planning and multi-platform workflow support. **B2C freelancers and solo creators use the platform normally as a standard SaaS tool, with no mandatory requirement to share historical page Access Tokens for model training.**
+3. **B2B Agency Contracts (Marketing Agencies & Companies):** Dedicated team plans with a minimum 3-month (quarterly) or annual commitment, dedicated onboarding, and multi-brand account management. **Historical Access Token data collection for ML retraining applies to B2B marketing agencies:** connecting historical social media Access Tokens (anonymized and aggregated with consent) is part of B2B agency onboarding to enable deeper tailored agency analytics and continuous LightGBM model improvement.
 
 ### Cost Sustainability & Unit Economics
 * **Near-Zero Marginal ML Inference Cost:** The LightGBM prediction engine runs locally on standard CPU infrastructure in milliseconds per request, making core timing and format recommendations highly scalable and inexpensive to serve.
-* **Separated LLM API Costs:** External LLM API/token usage is billed separately from the base platform subscription (via usage-based AI credits / pay-as-you-go add-ons or Bring-Your-Own-Key options). Decoupling variable token consumption from fixed subscription fees ensures predictable gross margins and prevents heavy content-generation workloads from eroding platform sustainability.
+* **Separated LLM API Costs:** External LLM API/token usage is billed separately from the base platform subscription (via Usage Credits or Bring-Your-Own-Key options). Decoupling variable token consumption from fixed subscription fees ensures predictable gross margins and prevents heavy content-generation workloads from eroding platform sustainability.
 
 ---
 

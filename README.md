@@ -157,11 +157,24 @@ npm run build
 
 ---
 
+## Business Model Canvas (BMC)
+
+Download or view the finalized official English Business Model Canvas: **[`docs/AdVisor_BMC.pdf`](docs/AdVisor_BMC.pdf)**
+
+![AdVisor Official Business Model Canvas](docs/AdVisor_BMC.png)
+
+- **B2C (Freelancers & Solo Creators):** Self-service Freemium Starter Tier and flexible standalone plans (monthly or every 2 months). B2C freelancers and solo creators use AdVisor normally as a standard SaaS tool with **no requirement to share historical page Access Tokens** for model training.
+- **B2B (Marketing Agencies & Companies):** Quarterly (3-month minimum) or annual team contracts with dedicated onboarding. **Historical Access Token data collection** (anonymized and aggregated with consent) applies to B2B marketing agencies to power tailored agency intelligence and ongoing ML retraining.
+- **Decoupled LLM Billing:** External LLM API consumption is billed separately from the base subscription (via Usage Credits or BYOK) to protect SaaS gross margins.
+
+---
+
 ## Documentation Index
 
 | Document | Description |
 | :--- | :--- |
-| [`docs/MARKET_READINESS.md`](docs/MARKET_READINESS.md) | Value proposition, competitor comparison, freemium/decoupled AI business model, and known limitations |
+| [`docs/AdVisor_BMC.pdf`](docs/AdVisor_BMC.pdf) | Official English Business Model Canvas (PDF) ([PNG Preview](docs/AdVisor_BMC.png)) |
+| [`docs/MARKET_READINESS.md`](docs/MARKET_READINESS.md) | Value proposition, competitor comparison, B2C/B2B freemium & decoupled AI business model, and known limitations |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | End-to-end architecture diagram, deterministic ML vs. LLM separation, SQLAlchemy schema, and EN/AR RTL UX |
 | [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | Complete end-user walkthrough for Step 1 (Best Times), Step 2 (Content Studio), Step 3 (Calendar), and error handling |
 | [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) | Complete FastAPI endpoint reference (all 20 routes), request/response JSON contracts, error codes, and Swagger `/docs` |
