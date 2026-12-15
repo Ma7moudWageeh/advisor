@@ -1,7 +1,7 @@
 """AdVisor Backend: Vercel Serverless ASGI Entrypoint.
 
-Pre-loads bundled libgomp shared library (from scikit-learn/scipy manylinux wheels)
-when running in minimal Linux serverless environments so LightGBM initializes cleanly,
+Pre-loads bundled libgomp.so.1 (official GCC OpenMP runtime for Linux x86_64)
+when running in minimal serverless environments so LightGBM initializes cleanly,
 defaults SQLite to writable /tmp storage on Vercel when DATABASE_URL is unset,
 and exposes the FastAPI ASGI `app`.
 """
@@ -14,7 +14,7 @@ import sys
 
 
 def _preload_libgomp() -> None:
-    """Locate and globally load libgomp.so.1 from installed wheels on Linux."""
+    """Locate and globally load libgomp.so.1 on Linux serverless runtimes."""
     if sys.platform != "linux":
         return
     try:
@@ -23,17 +23,24 @@ def _preload_libgomp() -> None:
     except OSError:
         pass
 
-    search_roots = list(sys.path)
-    patterns = (
-        "scikit_learn.libs/libgomp*.so*",
-        "scipy.libs/libgomp*.so*",
-        "lightgbm/lib/libgomp*.so*",
-        "**/libgomp*.so*",
-    )
-    for root in search_roots:
+    # 1. Load bundled official libgomp.so.1 (exact DT_SONAME = libgomp.so.1)
+    bundled = Path(__file__).resolve().parent / "lib" / "libgomp.so.1"
+    if bundled.is_file():
+        try:
+            ctypes.CDLL(str(bundled), mode=ctypes.RTLD_GLOBAL)
+            return
+        except OSError:
+            pass
+
+    # 2. Fallback scan across installed wheel directories
+    for root in sys.path:
         if not root or not os.path.isdir(root):
             continue
-        for pattern in patterns[:3]:
+        for pattern in (
+            "scikit_learn.libs/libgomp*.so*",
+            "scipy.libs/libgomp*.so*",
+            "lightgbm/lib/libgomp*.so*",
+        ):
             for match in glob.glob(os.path.join(root, pattern)):
                 try:
                     ctypes.CDLL(match, mode=ctypes.RTLD_GLOBAL)
