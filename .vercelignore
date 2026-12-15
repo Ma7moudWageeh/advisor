@@ -1,5 +1,4 @@
-# Exclude frontend, docs, raw data, tests, and local caches from Backend Vercel deployments
-frontend/
+# Exclude docs, raw data, tests, and local caches from Vercel deployments
 docs/
 data/raw/
 ml_engine/tests/
