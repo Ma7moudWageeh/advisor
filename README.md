@@ -12,13 +12,14 @@
 
 ---
 
-## Live Demo & Product Walkthrough
+## Live Working Demo & Product Walkthrough
 
 | Resource | Link | Status |
 | :--- | :--- | :--- |
-| **Live Demo URL** | **[Launch AdVisor Live Demo](#)** *(Placeholder: replace `#` with the deployed production URL once live)* | Deployment Ready (`docker compose up --build`) |
-| **Product Demo Video** | **[Watch the End-to-End Product Walkthrough](#)** *(Placeholder: replace `#` with the final YouTube / Loom / Drive video link)* | Walkthrough Script Ready |
-| **Local API Swagger Docs** | `http://localhost:8000/api/v1/docs` | Active when backend is running |
+| **Live Web App** | **[https://advisor-beryl.vercel.app](https://advisor-beryl.vercel.app)** | Live on Vercel (React 18 + Vite) |
+| **Live Backend API & Swagger Docs** | **[https://advisor-api-pink.vercel.app/api/v1/docs](https://advisor-api-pink.vercel.app/api/v1/docs)** | Live on Vercel Python (FastAPI + LightGBM + TreeSHAP) |
+| **Live Backend Health Probe** | **[https://advisor-api-pink.vercel.app/api/v1/health](https://advisor-api-pink.vercel.app/api/v1/health)** | `200 OK` |
+| **Product Demo Video (YouTube)** | **[https://youtu.be/4x60KH0zO2I](https://youtu.be/4x60KH0zO2I)** | Full End-to-End Walkthrough |
 
 ---
 
@@ -167,3 +168,9 @@ npm run build
 | [`docs/ML_TRAINING_AND_EVALUATION.md`](docs/ML_TRAINING_AND_EVALUATION.md) | Multi-objective LightGBM ensembles, frozen 18 pre-publication features, `AccountGroupKFold`, and verified CV metrics |
 | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | 3-tier real-data fusion sources (Tier A/B/C), provenance weighting, cleaning/calibration pipeline, and scaling guide |
 | [`docs/SETUP_AND_TESTING.md`](docs/SETUP_AND_TESTING.md) | Environment configuration, Docker & local setup, verification commands, and troubleshooting |
+
+---
+
+## Author
+
+**AdVisor** is an **individual (solo) project** designed, engineered, and documented end-to-end by **Mahmoud Wageeh** (Senior Computer Science Student, Faculty of Computer & Information Sciences, Mansoura University). Every layer of the repository, including the 3-tier real-data ML pipeline (`ml_engine/`), FastAPI backend and AI Content Director (`backend/`), bilingual EN/AR RTL React frontend (`frontend/`), cloud deployment, and technical documentation (`docs/`), was authored by a single contributor.
