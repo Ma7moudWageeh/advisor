@@ -1,6 +1,7 @@
 # ==============================================================================
 # AdVisor Backend: Production Dockerfile
 # Lean Python 3.11-slim container with LightGBM OpenMP support
+# Compatible with local Docker Compose (PORT=8000), Hugging Face Spaces (PORT=7860), and Render
 # ==============================================================================
 
 FROM python:3.11-slim
@@ -8,7 +9,11 @@ FROM python:3.11-slim
 # Prevent Python from writing .pyc files and enable unbuffered output
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH="/app"
+    PYTHONPATH="/app" \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    PORT=8000
 
 WORKDIR /app
 
@@ -32,11 +37,11 @@ COPY data/schemas/ /app/data/schemas/
 COPY data/seeds/ /app/data/seeds/
 COPY data/processed/ /app/data/processed/
 
-# Persistent directory for SQLite database storage
-RUN mkdir -p /app/storage
+# Writable directory for SQLite database storage (supports non-root cloud runtimes like HF Spaces UID 1000)
+RUN mkdir -p /app/storage && chmod -R 777 /app/storage
 
-# Expose standard API port
+# Expose default API port (runtime port controlled via $PORT)
 EXPOSE 8000
 
-# Default command launches FastAPI via Uvicorn
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Default command launches FastAPI via Uvicorn binding dynamically to $PORT
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

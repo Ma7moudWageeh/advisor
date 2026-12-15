@@ -6,8 +6,10 @@ Enforces:
 - Canonical defaults matching docs/04_system_architecture_and_specs.md.
 """
 
-from typing import List, Optional
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import json
+from typing import Annotated, Any, List, Optional
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -32,7 +34,22 @@ class Settings(BaseSettings):
 
     # Security & CORS
     API_KEY: Optional[str] = None
-    CORS_ORIGINS: List[str] = ["*"]
+    CORS_ORIGINS: Annotated[List[str], NoDecode] = ["*"]
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, value: Any) -> List[str]:
+        if isinstance(value, list):
+            return [str(v).strip() for v in value if str(v).strip()]
+        if isinstance(value, str):
+            raw = value.strip()
+            if not raw:
+                return ["*"]
+            if raw.startswith("["):
+                parsed = json.loads(raw)
+                return [str(v).strip() for v in parsed if str(v).strip()]
+            return [item.strip() for item in raw.split(",") if item.strip()]
+        return ["*"]
 
     # ML Artifacts
     ARTIFACT_DIR: str = "ml_engine/artifacts"
