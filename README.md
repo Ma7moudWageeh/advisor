@@ -173,6 +173,8 @@ Download or view the finalized official English Business Model Canvas: **[`docs/
 
 | Document | Description |
 | :--- | :--- |
+| [`docs/AdVisor_Proposal.pdf`](docs/AdVisor_Proposal.pdf) | Formal Project Proposal PDF (problem, 3-step solution, scope, competitors, 4-phase roadmap) |
+| [`docs/AdVisor_Presentation.pdf`](docs/AdVisor_Presentation.pdf) | Executive 10-slide 16:9 Project Presentation Deck (architecture, ML benchmarks, live verification, BMC, roadmap) |
 | [`docs/AdVisor_BMC.pdf`](docs/AdVisor_BMC.pdf) | Official English Business Model Canvas (PDF) ([PNG Preview](docs/AdVisor_BMC.png)) |
 | [`docs/MARKET_READINESS.md`](docs/MARKET_READINESS.md) | Value proposition, competitor comparison, B2C/B2B freemium & decoupled AI business model, and known limitations |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | End-to-end architecture diagram, deterministic ML vs. LLM separation, SQLAlchemy schema, and EN/AR RTL UX |
